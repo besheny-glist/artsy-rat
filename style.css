@@ -615,3 +615,25 @@ html:has(dialog:modal) {overflow:hidden}
 dialog:modal {overscroll-behavior:contain}
 .filters .filter-sep {display:inline-block;width:1px;height:22px;background:var(--line);margin:0 10px 0 6px;vertical-align:middle}
 .last-badge {display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#e8503a;color:#fff;font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}
+/* exhibitions: date bar, Worth seeing, Last chance panel */
+.when-bar {display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 12px}
+.when-bar button {display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);border-radius:999px;background:none;color:var(--ink);padding:10px 18px;font-size:13px;font-weight:500}
+.when-bar button svg {width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.when-bar button:hover:not(.active) {background:#eac956}
+.when-bar button.active {background:var(--ink);color:#fff}
+.when-custom {display:flex;flex-wrap:wrap;gap:14px;margin:4px 0 10px}
+.when-custom label {display:flex;align-items:center;gap:8px;font-size:13px}
+.when-custom input {border:1px solid var(--line);background:#fff6;padding:8px 10px;font:inherit}
+.when-label {font-size:15px;font-weight:600;margin:6px 0 0;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.ex-title {font-size:24px;margin:0 0 4px;font-weight:600}
+.ex-intro {font-size:14px;margin:0;color:#58585f}
+.ex-main .filters {margin:18px 0 26px}
+.text-link {background:none;border:0;padding:6px 0;color:var(--accent);font:600 14px var(--body);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.text-link:hover {text-decoration-thickness:2px}
+#more-ex {margin-top:22px}
+.ex-main {margin-top:30px}
+.filters button.filter-quiet {border-color:transparent;background:none;color:#6b6b72;text-decoration:underline;text-underline-offset:3px}
+.filters button.filter-quiet:hover:not(.active) {background:none;color:var(--ink)}
+.filters button.filter-quiet.active {background:var(--ink);border-color:var(--ink);color:#fff;text-decoration:none}
+.search-row {display:flex;align-items:center;gap:6px;min-width:0}
+.search-row #search {flex:1 1 220px;min-width:0}
