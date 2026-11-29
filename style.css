@@ -605,3 +605,7 @@ button:disabled{cursor:not-allowed;opacity:.5;box-shadow:none}
 #journal > h2, .section-head h2 {font-size:clamp(38px,4.8vw,68px)}
 #member-cta {display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;width:fit-content;max-width:100%;margin-top:18px;padding:0;border:0}
 #member-cta p {font-size:14px;margin:0}
+
+#exhibitions {border-top:2px solid var(--ink);padding-top:55px}
+#guide {margin-top:60px}
+@media(max-width:800px){#guide {margin-top:36px}}
