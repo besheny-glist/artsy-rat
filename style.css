@@ -731,3 +731,17 @@ dialog:modal {overscroll-behavior:contain}
 #studio-places .sp-deleted-row td{color:#6b6b72}
 #studio-places .sp-copy{user-select:text;cursor:text;color:var(--ink);font-family:monospace;font-size:12px;word-break:break-all}
 #studio-places tr.sp-row td{user-select:text}
+#studio-places .sp-subhead{margin:14px 0 8px;font:600 11px var(--body);text-transform:uppercase;letter-spacing:.06em;color:#6b6b72}
+#studio-places .sp-subhead small{font-weight:500;margin-left:4px}
+#studio-places .sp-evcount{display:block;margin-top:3px;font-size:11px;color:#6b6b72}
+#studio-places .sp-lasthint{display:block;margin-top:3px;font-size:11px;color:#9b958c}
+#studio-places .sp-past .sp-exbox{background:#faf7f1;opacity:.85}
+#studio #studio-places .sp-danger{border-color:transparent;background:none;color:#b8321f;margin-left:auto}
+#studio #studio-places .sp-danger:not(:disabled):hover{border-color:transparent;box-shadow:none;text-decoration:underline;text-underline-offset:3px}
+#studio .place-dialog .sp-hint{font-size:12px;color:#6b6b72;margin:-6px 0 14px}
+#studio .place-dialog textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 2px #2d2a261f}
+#studio-places tr.sp-row.sp-flash td{background:#fff1c2;transition:background .2s}
+#studio-places .sp-dismissed{margin:12px 0 0;font-size:12px}
+#studio-places .sp-dismissed summary{cursor:pointer;color:#6b6b72;font-weight:600;min-height:0}
+#studio-places .sp-dis-row{display:flex;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid #e7dccb}
+#studio-places .sp-dis-row span:first-child{font-weight:500}
