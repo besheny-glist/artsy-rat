@@ -2,3 +2,5 @@
 verify_jwt = false
 [functions.unsubscribe]
 verify_jwt = false
+[functions.agent]
+verify_jwt = false
