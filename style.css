@@ -729,3 +729,5 @@ dialog:modal {overscroll-behavior:contain}
 #studio #studio-places .sp-quiet:not(:disabled):hover{color:var(--ink);box-shadow:none}
 #studio-places.sp-deleted-view :is(.sp-chip,#sp-type,#sp-city,.sp-legend,thead){display:none}
 #studio-places .sp-deleted-row td{color:#6b6b72}
+#studio-places .sp-copy{user-select:text;cursor:text;color:var(--ink);font-family:monospace;font-size:12px;word-break:break-all}
+#studio-places tr.sp-row td{user-select:text}
