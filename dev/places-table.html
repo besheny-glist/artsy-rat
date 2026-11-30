@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEV preview · Studio · All Places</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+/* DEV PREVIEW ONLY — design for Studio → All Places as a table. Not wired to Supabase. */
+body{background:#f6f1e7;margin:0}
+.pv-banner{background:#eac956;border-bottom:2px solid var(--ink);padding:8px 24px;font:12px monospace}
+.pt{padding:28px 3% 60px;max-width:1500px;margin:0 auto;font-family:var(--body);color:var(--ink)}
+.pt-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pt-head h2{margin:0;font-size:34px;letter-spacing:-1px}
+.pt-head h2 small{font-size:15px;font-weight:500;color:#6b6b72;letter-spacing:0;margin-left:8px}
+.pt-actions{display:flex;gap:8px}
+.pt-btn{border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:999px;padding:9px 16px;font:500 13px var(--body);cursor:pointer}
+.pt-btn.dark{background:var(--ink);color:#fff}
+.pt-btn:hover{background:#eac956;color:var(--ink)}
+.pt-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0 10px}
+.pt-tools input[type=search]{flex:1 1 240px;max-width:340px;border:1px solid var(--line);background:#fff8;padding:9px 12px;font:14px var(--body)}
+.pt-tools select{border:1px solid var(--line);background:#fff8;padding:9px 10px;font:13px var(--body)}
+.chip{border:1px solid #baa9ae;background:none;border-radius:999px;padding:7px 12px;font:500 12px var(--body);cursor:pointer;color:var(--ink)}
+.chip b{font-weight:600;margin-left:4px;color:#6b6b72}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}.chip.on b{color:#fff}
+.pt-count{font-size:12px;color:#6b6b72;margin:0 0 8px}
+.pt-wrap{border:2px solid var(--ink);background:#fffdf8;overflow:auto;max-height:72vh}
+table.places{border-collapse:collapse;width:100%;font-size:13px;min-width:1050px}
+.places th{position:sticky;top:0;background:#efe6d6;z-index:1;text-align:left;font:600 11px var(--body);text-transform:uppercase;letter-spacing:.06em;padding:10px 12px;border-bottom:2px solid var(--ink);white-space:nowrap}
+.places th button{all:unset;cursor:pointer}
+.places th button:hover{text-decoration:underline}
+.places th .arr{display:inline-block;width:12px;color:var(--accent)}
+.places td{padding:10px 12px;border-bottom:1px solid #e7dccb;vertical-align:top}
+.places tbody tr.row{cursor:pointer}
+.places tbody tr.row:hover td{background:#fbf3e2}
+.places tr.open td{background:#fbf3e2}
+.pname{font-weight:600;font-size:14px}
+.pname a{color:inherit;text-decoration:none}
+.ptype{color:#6b6b72;white-space:nowrap}
+.pfree{display:inline-block;padding:1px 8px;border-radius:999px;background:#dfeee0;font-size:11px;font-weight:600}
+.pticket{color:#6b6b72;font-size:12px}
+.ex-t{font-weight:500}
+.ex-more{display:inline-block;margin-left:6px;font-size:11px;color:var(--accent);font-weight:600}
+.needs{display:inline-block;padding:2px 8px;border:1px dashed #b8321f;color:#b8321f;border-radius:999px;font-size:11px;font-weight:600}
+.date{white-space:nowrap;font-variant-numeric:tabular-nums}
+.end{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px}
+.t-last{background:#e8503a;color:#fff}.t-soon{background:#f2c14e;color:#3a2a00}.t-ended{background:#ddd6cc;color:#5d5a55}.t-upcoming{background:#d4e4f7;color:#1d3f73}
+tr.is-ended .ex-t,tr.is-ended .date,tr.is-ended .end>span:first-child{color:#9b958c}
+.st{white-space:nowrap;font-size:12px}
+.st i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.st-on i{background:#2f9e55}.st-draft i{background:#f2c14e}.st-off i{border:1.5px solid #9b958c}
+.racts{white-space:nowrap;text-align:right}
+.racts button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 9px;font:12px var(--body);cursor:pointer;margin-left:4px}
+.racts button:hover{border-color:var(--ink)}
+tr.detail td{background:#fbf3e2;padding:0 12px 16px}
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.exbox{border:1px solid #e0d3bf;background:#fff;border-radius:8px;padding:12px 14px}
+.exbox h4{margin:0 0 4px;font-size:15px}
+.exbox .meta{font-size:12px;color:#6b6b72;margin:0 0 8px}
+.exbox p.desc{margin:0 0 8px;font-size:13px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.exbox .links{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}
+.exbox .note{font-size:12px;background:#fff5d6;border-radius:6px;padding:6px 8px;margin:8px 0 0}
+.exbox .rowacts{display:flex;gap:6px;margin-top:10px}
+.placebox{font-size:12px;color:#6b6b72;display:flex;gap:16px;flex-wrap:wrap;padding:12px 2px 10px}
+.placebox a{color:var(--accent)}
+.langs{display:inline-flex;gap:3px}.lg{font:600 10px monospace;padding:2px 5px;border-radius:4px;letter-spacing:.03em}
+.lg-orig{background:var(--ink);color:#fff}.lg-has{background:#dfeee0;color:#1f5130;border:1px solid #9cc7a6}.lg-miss{border:1px dashed #b9b2a8;color:#9b958c}
+.langrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;margin:6px 0 2px}.langrow .add{border:1px dashed var(--accent);background:none;color:var(--accent);border-radius:4px;padding:2px 7px;font:600 11px var(--body);cursor:pointer}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#6b6b72;margin-top:10px;align-items:center}
+</style>
+</head>
+<body>
+<div class="pv-banner">DEV PREVIEW — Studio · All Places table · data from the spreadsheet + research rows 56–71 · nothing here talks to Supabase</div>
+<section class="pt">
+ <div class="pt-head">
+  <h2>All Places <small id="pt-total"></small></h2>
+  <div class="pt-actions"><button class="pt-btn" id="export">⬇ Export CSV</button><button class="pt-btn dark">+ New place</button></div>
+ </div>
+ <div class="pt-tools">
+  <input type="search" id="q" placeholder="Search place, exhibition, artist…">
+  <select id="type"><option value="">All types</option></select>
+  <button class="chip" data-f="soon">Ending soon<b></b></button>
+  <button class="chip" data-f="missing">Needs info<b></b></button>
+  <button class="chip" data-f="has">Has exhibition<b></b></button>
+  <button class="chip" data-f="offsite">Not on site<b></b></button>
+  <button class="chip" data-f="free">Free<b></b></button>
+  <button class="chip" data-f="lang">Missing translations<b></b></button>
+ </div>
+ <p class="pt-count" id="count"></p>
+ <div class="pt-wrap">
+  <table class="places">
+   <thead><tr>
+    <th><button data-sort="name">Place <span class="arr"></span></button></th>
+    <th><button data-sort="type">Type <span class="arr"></span></button></th>
+    <th>Ticket</th>
+    <th><button data-sort="title">Current exhibition <span class="arr"></span></button></th>
+    <th><button data-sort="start">Start <span class="arr"></span></button></th>
+    <th><button data-sort="end">End <span class="arr"></span></button></th>
+    <th><button data-sort="status">On site <span class="arr"></span></button></th>
+    <th title="Dark = original language, green = translated, dashed = missing">Languages</th>
+    <th></th>
+   </tr></thead>
+   <tbody id="rows"></tbody>
+  </table>
+ </div>
+ <div class="legend"><span class="tag t-last">≤ 2 days</span> last chance <span class="tag t-soon">≤ 7 days</span> ending soon <span class="tag t-upcoming">Opens</span> not open yet <span class="tag t-ended">Ended</span> needs a new exhibition &nbsp;·&nbsp; <span class="lg lg-orig">HU</span> original <span class="lg lg-has">EN</span> translated <span class="lg lg-miss">RU</span> missing</div>
+</section>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Budapest'}).format(new Date());
+const days=iso=>iso?Math.round((Date.parse(iso+'T00:00:00Z')-Date.parse(today+'T00:00:00Z'))/864e5):null;
+const fmt=iso=>iso?new Date(iso+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}):'';
+let data=[],sort={key:'name',dir:1},on=new Set(),open=new Set();
+// the "current" exhibition of a place: running now, else next upcoming, else most recently ended
+function current(p){const ex=p.exhibitions;const run=ex.filter(e=>(!e.start||days(e.start)<=0)&&(!e.end||days(e.end)>=0)).sort((a,b)=>(a.end||'9').localeCompare(b.end||'9'));
+ const up=ex.filter(e=>e.start&&days(e.start)>0).sort((a,b)=>a.start.localeCompare(b.start));const past=ex.filter(e=>e.end&&days(e.end)<0).sort((a,b)=>b.end.localeCompare(a.end));return run[0]||up[0]||past[0]||null;}
+function state(e){if(!e)return 'missing';const s=days(e.start),d=days(e.end);if(d!==null&&d<0)return 'ended';if(s!==null&&s>0)return 'upcoming';if(d!==null&&d<=2)return 'last';if(d!==null&&d<=7)return 'soon';return 'running';}
+const LANGS=['hu','en','ru'];const missingLangs=e=>e?LANGS.filter(l=>l!==e.lang&&!(e.translations||[]).includes(l)):[];
+const langPills=e=>e?`<span class="langs">${LANGS.map(l=>`<span class="lg ${l===e.lang?'lg-orig':(e.translations||[]).includes(l)?'lg-has':'lg-miss'}" title="${l===e.lang?'original':(e.translations||[]).includes(l)?'translated':'missing'}">${l.toUpperCase()}</span>`).join('')}</span>`:'';
+function status(p){return p.exhibitions.some(e=>e.onSite)?'on':p.exhibitions.length?'off':'none';}
+function matches(p){const c=current(p),st=state(c);const q=document.getElementById('q').value.trim().toLowerCase();const ty=document.getElementById('type').value;
+ if(q&&!(p.name+' '+p.exhibitions.map(e=>e.title+' '+e.artist+' '+e.curator).join(' ')).toLowerCase().includes(q))return false;
+ if(ty&&p.type!==ty)return false;
+ if(on.has('soon')&&!['last','soon'].includes(st))return false;
+ if(on.has('missing')&&!['missing','ended'].includes(st))return false;
+ if(on.has('has')&&!['running','last','soon','upcoming'].includes(st))return false;
+ if(on.has('offsite')&&!(p.exhibitions.length&&status(p)!=='on'))return false;
+ if(on.has('free')&&p.ticket!=='Free')return false;
+ if(on.has('lang')&&!p.exhibitions.some(e=>state(e)!=='ended'&&missingLangs(e).length))return false;return true;}
+function endCell(e,st){if(!e)return '';const d=days(e.end);
+ const tag=st==='last'?`<span class="tag t-last">${d===0?'today':d+'d left'}</span>`:st==='soon'?`<span class="tag t-soon">${d}d left</span>`:st==='ended'?'<span class="tag t-ended">Ended</span>':'';
+ return `<span class="end"><span>${e.end?fmt(e.end):'<span style="color:#9b958c">no end date</span>'}</span>${tag}</span>`;}
+function startCell(e,st){if(!e)return '';return st==='upcoming'?`<span class="tag t-upcoming">Opens ${fmt(e.start)}</span>`:`<span class="date">${fmt(e.start)||'—'}</span>`;}
+function key(p){const c=current(p);switch(sort.key){case 'type':return p.type;case 'title':return c?.title?.toLowerCase()||'￿';case 'start':return c?.start||'9999';case 'end':return c?.end||(c?'9998':'9999');case 'status':return {on:0,off:1,none:2}[status(p)];default:return p.name.toLowerCase();}}
+function render(){const list=data.filter(matches).sort((a,b)=>{const x=key(a),y=key(b);return (x<y?-1:x>y?1:a.name.localeCompare(b.name))*sort.dir;});
+ document.getElementById('pt-total').textContent=data.length+' places';
+ document.getElementById('count').textContent=list.length===data.length?`Showing all ${data.length}`:`Showing ${list.length} of ${data.length}`;
+ document.querySelectorAll('th [data-sort]').forEach(b=>b.querySelector('.arr').textContent=b.dataset.sort===sort.key?(sort.dir>0?'▲':'▼'):'');
+ document.querySelectorAll('.chip').forEach(c=>{c.classList.toggle('on',on.has(c.dataset.f));const save=new Set(on);on=new Set([c.dataset.f]);c.querySelector('b').textContent=data.filter(p=>{const ty=document.getElementById('type').value;return matches(p);}).length;on=save;});
+ document.getElementById('rows').innerHTML=list.map(p=>{const c=current(p),st=state(c),more=p.exhibitions.length-1,s=status(p);
+  const row=`<tr class="row ${st==='ended'?'is-ended':''} ${open.has(p.id)?'open':''}" data-id="${p.id}">
+   <td><div class="pname">${esc(p.name)}</div></td>
+   <td class="ptype">${esc(p.type)}</td>
+   <td>${p.ticket==='Free'?'<span class="pfree">Free</span>':`<span class="pticket">${esc(p.ticket)}</span>`}</td>
+   <td>${c?`<span class="ex-t">${esc(c.title)}</span>${more>0?`<span class="ex-more">+${more} more</span>`:''}`:'<span class="needs">Needs info</span>'}${st==='ended'?' <span class="needs">Needs new</span>':''}</td>
+   <td>${startCell(c,st)}</td><td>${endCell(c,st)}</td>
+   <td class="st st-${s==='on'?'on':s==='off'?'draft':'off'}"><i></i>${s==='on'?'Published':s==='off'?'Not published':'—'}</td>
+   <td>${langPills(c)}</td>
+   <td class="racts"><button>+ Exhibition</button><button>Edit</button></td></tr>`;
+  const det=open.has(p.id)?`<tr class="detail"><td colspan="9"><div class="placebox">${p.website?`<a href="${esc(p.website)}" target="_blank" rel="noopener">${esc(p.website.replace(/^https?:\/\//,''))}</a>`:'<span>no website</span>'}${p.social?`<a href="${esc(p.social)}" target="_blank" rel="noopener">social</a>`:''}<span>Ticket: ${esc(p.ticketRaw||'—')}</span><span>Sheet row ${p.row}</span>${p.note?`<span>⚠ ${esc(p.note)}</span>`:''}</div>
+   <div class="detail-grid">${p.exhibitions.map(e=>{const es=state(e);return `<div class="exbox"><h4>${esc(e.title)}</h4><p class="meta">${[e.artist,e.curator&&('curator: '+e.curator),[fmt(e.start),fmt(e.end)].filter(Boolean).join(' – '),e.opening&&('opening '+e.opening)].filter(Boolean).map(esc).join(' · ')} ${es==='ended'?'<span class="tag t-ended">Ended</span>':''}</p><div class="langrow">${langPills(e)} ${missingLangs(e).map(l=>`<button class="add">+ ${l.toUpperCase()}</button>`).join('')} ${missingLangs(e).length?'<span style="color:#6b6b72">Missing languages show the original with a note on the site.</span>':''}</div>${e.description?`<p class="desc">${esc(e.description)}</p>`:''}<div class="links">${e.link?`<a href="${esc(e.link)}" target="_blank" rel="noopener">Exhibition page ↗</a>`:''}${e.sources?`<span>Sources: ${esc(e.sources)}</span>`:''}</div>${e.note?`<p class="note">${esc(e.note)}</p>`:''}<div class="rowacts"><button class="pt-btn">${e.onSite?'Edit post':'Create post'}</button><button class="pt-btn">${e.onSite?'View on site':'Publish'}</button></div></div>`;}).join('')||'<p class="needs" style="margin:6px 0">No exhibition yet</p>'}</div></td></tr>`:'';
+  return row+det;}).join('');}
+document.addEventListener('click',e=>{const s=e.target.closest('[data-sort]');if(s){sort=sort.key===s.dataset.sort?{key:sort.key,dir:-sort.dir}:{key:s.dataset.sort,dir:1};render();return;}
+ const c=e.target.closest('.chip');if(c){on.has(c.dataset.f)?on.delete(c.dataset.f):on.add(c.dataset.f);render();return;}
+ if(e.target.closest('button,a'))return;const r=e.target.closest('tr.row');if(r){open.has(r.dataset.id)?open.delete(r.dataset.id):open.add(r.dataset.id);render();}});
+document.getElementById('q').oninput=render;document.getElementById('type').onchange=render;
+document.getElementById('export').onclick=()=>{const rows=[['Place','Type','Ticket','Website','Exhibition','Artist','Curator','Start','End','Published']];data.forEach(p=>(p.exhibitions.length?p.exhibitions:[{}]).forEach(e=>rows.push([p.name,p.type,p.ticketRaw,p.website,e.title||'',e.artist||'',e.curator||'',e.start||'',e.end||'',e.onSite?'yes':''])));
+ const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='artsyrat-places-'+today+'.csv';a.click();};
+fetch('places-data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{data=d;const types=[...new Set(d.map(p=>p.type))].sort();document.getElementById('type').insertAdjacentHTML('beforeend',types.map(t=>`<option>${esc(t)}</option>`).join(''));render();});
+</script>
+</body>
+</html>
