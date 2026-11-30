@@ -698,3 +698,34 @@ dialog:modal {overscroll-behavior:contain}
 #studio-places .sp-link{font-size:12px}
 #studio-places .sp-rowacts{display:flex;gap:6px;align-items:center;margin-top:10px}
 #studio-places .sp-legend{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px;color:#6b6b72;margin-top:10px}
+#studio-places .sp-rawdate{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:260px;white-space:normal;font-size:12px;line-height:1.35;color:#6b6b72}
+#studio .place-dialog{width:min(560px,92vw);max-height:90vh;padding:0;border:2px solid var(--ink);border-radius:12px;background:#fffdf8;color:var(--ink)}
+#studio .place-dialog::backdrop{background:#263734a8;backdrop-filter:blur(3px)}
+#studio .place-dialog form{padding:22px 24px 8px}
+#studio .place-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+#studio .place-dialog-head h3{margin:0;font-size:22px}
+#studio .place-dialog .place-dialog-close{min-height:0;width:36px;height:36px;padding:0;border-radius:50%;font-size:22px;line-height:1}
+#studio .place-dialog label{margin-bottom:12px}
+#studio .place-dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+#studio .place-dialog #place-edit-form{max-width:none;margin:0;border:0;border-radius:0;background:none;padding:22px 24px 16px}
+#studio .place-dialog h3:focus{outline:none}
+#studio .place-dialog input:focus,#studio .place-dialog input:focus-visible{outline:none;border-color:var(--ink);box-shadow:0 0 0 2px #2d2a261f}
+#studio .place-dialog button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#studio .place-dialog button:not(:disabled):hover{border-color:var(--ink);box-shadow:none}
+#studio .place-dialog button.dark{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:none}
+#studio .place-dialog button.dark:not(:disabled):hover{background:#000;border-color:#000;box-shadow:none}
+#studio .place-dialog input[aria-invalid=true]{border-color:#b8321f;box-shadow:0 0 0 2px #b8321f22}
+#studio .place-dialog .place-field-error{display:block;margin-top:5px;font-size:12px;color:#b8321f}
+#studio .place-dialog .place-field-error[hidden],#studio .place-dialog .place-form-error[hidden]{display:none}
+#studio .place-dialog .place-form-error{margin:4px 0 10px;padding:8px 10px;border-radius:8px;background:#fde8e4;color:#8d2414;font-size:13px}
+#studio .place-dialog .place-dialog-delete{margin-right:auto;border-color:transparent;background:none;color:#b8321f;padding-left:0}
+#studio .place-dialog .place-dialog-delete:not(:disabled):hover{border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+/* Calm focus for text fields everywhere: dark border + soft glow instead of the blue ring */
+:is(input:not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea):focus,
+:is(input:not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea):focus-visible,
+#account #login-form input:focus,#studio :is(input,select,textarea):focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 2px #2d2a261f}
+#studio-places tr.sp-row:focus-visible{outline:2px solid var(--ink)}
+#studio #studio-places .sp-quiet{min-height:0;margin-left:auto;border:0;background:none;padding:6px 2px;color:#6b6b72;font:500 12px var(--body);text-decoration:underline;text-underline-offset:3px}
+#studio #studio-places .sp-quiet:not(:disabled):hover{color:var(--ink);box-shadow:none}
+#studio-places.sp-deleted-view :is(.sp-chip,#sp-type,#sp-city,.sp-legend,thead){display:none}
+#studio-places .sp-deleted-row td{color:#6b6b72}
