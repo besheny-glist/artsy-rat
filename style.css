@@ -765,7 +765,9 @@ dialog:modal {overscroll-behavior:contain}
 #studio-agents .ag-scope span{font-size:12px;color:#6b6b72;line-height:1.4}
 #studio-agents .ag-form .ag-go{justify-self:start;min-height:40px;padding:9px 18px;font-size:14px}
 #studio-agents .ag-form .ag-go:not(:disabled):hover{box-shadow:none;background:#102bbb;border-color:#102bbb}
-#studio-agents .ag-made{padding:16px 22px;background:#eef6ea;border-top:1px solid #cfe3c6}
+#studio-agents .ag-made{margin-top:16px;padding:14px 16px;background:#eef6ea;border:1px solid #cfe3c6;border-radius:10px;display:grid;gap:0}
+#studio-agents .ag-made .ag-go{justify-self:start;min-height:40px;padding:9px 18px;font-size:14px}
+#studio-agents .ag-made .ag-go:not(:disabled):hover{box-shadow:none;background:#102bbb;border-color:#102bbb}
 #studio-agents .ag-made p{margin:0 0 10px;font-size:13px}
 #studio-agents .ag-made pre{margin:0 0 10px;padding:12px 14px;background:#fff;border:1px solid #cfe3c6;border-radius:6px;font:12px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all}
 #studio-agents .ag-h{margin:36px 0 10px;font-size:20px}
