@@ -745,3 +745,35 @@ dialog:modal {overscroll-behavior:contain}
 #studio-places .sp-dismissed summary{cursor:pointer;color:#6b6b72;font-weight:600;min-height:0}
 #studio-places .sp-dis-row{display:flex;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid #e7dccb}
 #studio-places .sp-dis-row span:first-child{font-weight:500}
+/* Studio · AI Agents */
+#studio-agents .ag-intro{color:#6b6b72;max-width:720px;line-height:1.5}
+#studio-agents .ag-card{border:1px solid var(--line);border-radius:12px;background:#fffdf8;max-width:820px;margin-top:20px;overflow:hidden}
+#studio-agents .ag-step{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:start;padding:18px 22px;border-bottom:1px solid #e7dccb}
+#studio-agents .ag-step:last-of-type{border-bottom:0}
+#studio-agents .ag-step>button{align-self:end;white-space:nowrap}
+#studio-agents .ag-step b{font-size:15px}
+#studio-agents .ag-step p{margin:3px 0 0;font-size:13px;color:#6b6b72;line-height:1.5}
+#studio-agents .ag-n{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font:600 13px var(--body)}
+#studio-agents .ag-form{margin:12px 0 0;display:grid;gap:12px}
+#studio-agents .ag-form>label{font-size:12px;color:#6b6b72}
+#studio-agents .ag-form>label input{display:block;width:100%;max-width:320px;margin-top:4px;padding:8px 10px;box-sizing:border-box;border:1px solid var(--line);border-radius:6px;font:14px var(--body)}
+#studio-agents .ag-scope{display:grid;gap:8px}
+#studio-agents .ag-scope label{display:grid;grid-template-columns:18px auto 1fr;gap:4px 8px;align-items:baseline;font-size:13px;cursor:pointer}
+#studio-agents .ag-scope label span{color:#6b6b72;font-size:12px}
+#studio-agents .ag-made{padding:16px 22px;background:#eef6ea;border-top:1px solid #cfe3c6}
+#studio-agents .ag-made p{margin:0 0 10px;font-size:13px}
+#studio-agents .ag-made pre{margin:0 0 10px;padding:12px 14px;background:#fff;border:1px solid #cfe3c6;border-radius:6px;font:12px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all}
+#studio-agents .ag-h{margin:36px 0 10px;font-size:20px}
+#studio-agents .ag-table{overflow-x:auto;max-width:1040px}
+#studio-agents table{border-collapse:collapse;width:100%;font-size:13px;background:#fffdf8;border:1px solid #e7dccb}
+#studio-agents th{text-align:left;font-weight:500;color:#6b6b72;font-size:12px;padding:8px 12px;border-bottom:1px solid #e7dccb}
+#studio-agents td{padding:8px 12px;border-bottom:1px dashed #eadfcd;vertical-align:middle}
+#studio-agents td select{border:1px solid var(--line);border-radius:6px;background:#fff;padding:5px 6px;font:13px var(--body)}
+#studio-agents .ag-acts{text-align:right;white-space:nowrap}
+#studio-agents .ag-acts button{min-height:34px;padding:6px 12px;font-size:13px;margin-left:6px}
+#studio-agents .ag-warn{color:#a35b00;font-weight:600}
+#studio-agents .ag-bad{color:var(--accent);font-weight:600}
+#studio-agents tr.ag-off td{color:#9a9aa0}
+#studio-agents .ag-foot{font-size:12px;color:#6b6b72;max-width:820px;margin:10px 0 0;line-height:1.5}
+#studio-agents .ag-foot code{font:12px ui-monospace,Menlo,monospace;background:#efe6d6;padding:1px 5px;border-radius:3px}
+@media(max-width:700px){#studio-agents .ag-step{grid-template-columns:30px 1fr}#studio-agents .ag-step>button{grid-column:2;justify-self:start}}

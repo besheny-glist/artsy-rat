@@ -1,13 +1,24 @@
-// Agent API for Claude / automation. Authenticated by an agent key (see migration 015), not a user JWT.
-// ro keys: read places, exhibitions, events, drafts and reports.
-// rw keys: also update places and create / edit DRAFT posts.
+// Agent API for AI agents (any harness). Authenticated by an agent key (migration 015), not a user JWT.
+// ro keys: read places, exhibitions, events, drafts, suggestions and reports.
+// rw keys: also suggest changes to live places and posts (migration 016: a person approves them in Studio)
+// and create / edit DRAFT posts. Keys an admin allowed to apply (can_apply) may approve a change when their
+// user asks for it; that edits live content, but never publishes a post.
 // There is deliberately no operation to publish, send newsletters or delete anything.
 import { createClient } from 'npm:@supabase/supabase-js@2.118.0';
+import { SKILL as SKILL_TEXT } from './skill.ts';
 
 type Json = Record<string, unknown>;
 const url = Deno.env.get('SUPABASE_URL')!;
 const serviceKey = (Object.values(JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') || '{}'))[0] as string) || Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const db = createClient(url, serviceKey, { auth: { persistSession: false } });
+
+const SITE = (Deno.env.get('SITE_URL') || 'https://artsyrat.eu/').replace(/\/?$/, '/');
+const ORIGINS = [new URL(SITE).origin, 'http://localhost:4173', 'http://127.0.0.1:4173'];
+const placeLink = (id: unknown) => `${SITE}#studio/places/${encodeURIComponent(String(id))}`;
+const CHANGES_LINK = `${SITE}#studio/changes`;
+const AGENTS_LINK = `${SITE}#studio/agents`;
+// The skill names this deployment's own API and site, never a hard-coded server.
+const SKILL = SKILL_TEXT.replaceAll('{{API}}', `${url}/functions/v1/agent`).replaceAll('{{SITE}}', SITE);
 
 const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body, null, 1), { status, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 const fail = (status: number, error: string, detail?: unknown) => reply({ error, ...(detail ? { detail } : {}) }, status);
@@ -75,44 +86,19 @@ function placeView(p: Json, posts: Json[]) {
   const taken = new Set(exPosts.map(e => String(e.title).trim().toLowerCase()));
   const program = (p.program || {}) as Json;
   const programmes = [program, ...((program.other_programs as Json[]) || [])].filter(v => v?.title && !taken.has(String(v.title).trim().toLowerCase()))
-    .map(v => ({ kind: 'programme', status: 'not_published', title: v.title, ...(v.start || v.end ? { start: String(v.start || ''), end: String(v.end || '') } : parseRange(String(v.dates || ''))), dates: v.dates || '', artist: v.artist || '', curator: v.curator || '', description: v.description || '', url: v.url || '' }));
+    .map(v => ({ kind: 'programme', id: v.id || null, status: 'not_published', title: v.title, ...(v.start || v.end ? { start: String(v.start || ''), end: String(v.end || '') } : parseRange(String(v.dates || ''))), dates: v.dates || '', artist: v.artist || '', curator: v.curator || '', description: v.description || '', url: v.url || '' }));
   const exhibitions = [...exPosts, ...programmes].map(e => ({ ...e, state: state(e) }));
   const by = (k: 'start' | 'end', dir = 1) => (a: Json, b: Json) => String(a[k] || '9999').localeCompare(String(b[k] || '9999')) * dir;
   const current = (exhibitions.filter(e => ['running', 'last_chance', 'ending_soon'].includes(e.state)).sort(by('end'))[0])
     || (exhibitions.filter(e => e.state === 'upcoming').sort(by('start'))[0]) || (exhibitions.filter(e => e.end).sort(by('end', -1))[0]) || exhibitions[0] || null;
   const events = mine('events').map(e => ({ ...e, state: state(e) }));
   return { id: p.id, name: p.name, city: p.city, type: p.type, ticket: p.ticket, website: p.website, social_url: p.social_url, map_url: p.map_url,
-    state: state(current), current, exhibitions, events };
+    state: state(current), current, exhibitions, events, studio_url: placeLink(p.id) };
 }
 
 // ---------- validation ----------
 const httpUrl = (v: unknown) => typeof v === 'string' && /^https?:\/\/[^\s@]+\.[^\s@]+$/i.test(v);
 const str = (v: unknown, max: number) => typeof v === 'string' && v.length <= max;
-const PLACE_FIELDS = ['name', 'type', 'city', 'website', 'social_url', 'map_url', 'ticket'] as const;
-function cleanPlacePatch(body: Json): Json | string {
-  const out: Json = {};
-  for (const k of PLACE_FIELDS) if (k in body) {
-    const v = typeof body[k] === 'string' ? (body[k] as string).trim() : body[k];
-    if (typeof v !== 'string') return `${k} must be text`;
-    if (k === 'name' && (v.length < 1 || v.length > 160)) return 'name must be 1–160 characters';
-    if (['website', 'social_url', 'map_url'].includes(k) && v && !httpUrl(v)) return `${k} must be a full http(s) link without @`;
-    if (!str(v, 1000)) return `${k} is too long`;
-    out[k] = v;
-  }
-  if ('program' in body) {
-    const pr = body.program as Json;
-    if (!pr || typeof pr !== 'object' || Array.isArray(pr)) return 'program must be an object';
-    const keep = ['title', 'description', 'artist', 'curator', 'dates', 'url', 'notes', 'event_title', 'event_description', 'event_type', 'event_url'];
-    const clean: Json = {};
-    for (const k of keep) { if (k in pr) { if (!str(pr[k], 20000)) return `program.${k} must be text`; clean[k] = String(pr[k]).trim(); } }
-    for (const k of ['start', 'end']) if (k in pr) { if (pr[k] && !isIso(pr[k])) return `program.${k} must be YYYY-MM-DD`; clean[k] = pr[k] || ''; }
-    if (clean.start && clean.end && String(clean.end) < String(clean.start)) return 'program.end is before program.start';
-    if (pr.url && !httpUrl(pr.url)) return 'program.url must be a full http(s) link';
-    if ('other_programs' in pr) clean.other_programs = pr.other_programs;
-    out.program = clean;
-  }
-  return Object.keys(out).length ? out : 'Nothing to update';
-}
 function cleanDraft(body: Json, partial: boolean): Json | string {
   const out: Json = {};
   const need = (k: string) => !partial || k in body;
@@ -142,34 +128,75 @@ function exhibitionDesign(body: Json, base: Json): Json | string {
   return { venue: String(x.venue || ''), category: String(x.category || ''), startDate: x.startDate || '', endDate: x.endDate || '', mapUrl: x.mapUrl || '', free: x.free === true, first: x.first === true, demo: false };
 }
 
-// Mirrors public.sync_place_sources for the website / social links of a place
-// (that SQL function needs an admin session, which an agent key does not have).
-async function syncSources(p: Json) {
-  await db.from('monitor_sources').update({ enabled: false, retired: true }).eq('place_id', p.id);
-  const urls = [...new Set([p.website, p.social_url, ...(!p.website && !p.social_url && p.reference_url ? [p.reference_url] : []), ...((p.additional_urls as string[]) || [])].filter(Boolean) as string[])];
-  for (const u of urls) {
-    if (!/^https?:\/\//.test(u) || u.includes('@')) continue;
-    const row = { name: String(p.name).slice(0, 160), url: u, kind: /(facebook|instagram)\.com/.test(u) ? 'manual' : /exindex\.hu\/.*\/venue\//.test(u) ? 'exindex' : 'webpage',
-      category: /museum/i.test(String(p.type) + p.name) ? 'museum' : 'gallery', city: p.city || 'Budapest', enabled: p.active !== false, place_id: p.id, retired: false };
-    const { data: existing } = await db.from('monitor_sources').select('id').eq('place_id', p.id).eq('url', u).limit(1).maybeSingle();
-    if (existing) await db.from('monitor_sources').update(row).eq('id', existing.id);
-    else await db.from('monitor_sources').insert({ id: 'place-source-' + (await sha256(String(p.id) + u)).slice(0, 32), ...row });
-  }
+// ---------- suggestions ----------
+const CHANGE_COLS = '*,outdated_paths';
+function changeView(c: Json, keyId: string) {
+  return { id: c.id, target: { type: c.target_type, id: c.target_id, label: c.target_label }, place_id: c.place_id, status: c.status,
+    outdated: c.outdated_paths || [], changes: c.changes, applied: c.applied_paths, note: c.note, sources: c.sources,
+    author: c.author_label, by_this_key: c.agent_key_id === keyId, created_at: c.created_at,
+    reviewed_at: c.reviewed_at, reviewer: c.reviewer_label || null, review_note: c.review_note || null, details_trimmed: c.trimmed,
+    review_url: c.place_id ? placeLink(c.place_id) : CHANGES_LINK };
+}
+async function openCounts() {
+  const { data, error } = await db.from('changes').select('place_id').eq('status', 'open').limit(5000);
+  if (error) throw error;
+  const n: Record<string, number> = {};
+  for (const r of data as Json[]) if (r.place_id) n[r.place_id as string] = (n[r.place_id as string] || 0) + 1;
+  return n;
+}
+
+// Signed-in Studio admin (Supabase session token), for GET /skill only.
+async function isAdminToken(token: string) {
+  const { data: { user } } = await db.auth.getUser(token);
+  if (!user) return false;
+  const { data } = await db.from('admins').select('user_id').eq('user_id', user.id).maybeSingle();
+  return !!data;
 }
 
 const sha256 = async (s: string) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))).map(b => b.toString(16).padStart(2, '0')).join('');
 
 Deno.serve(async req => {
+  const origin = req.headers.get('origin') || '';
+  const cors: Record<string, string> = ORIGINS.includes(origin) ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' } : {};
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cors, 'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-agent-key, x-client-info', 'Access-Control-Allow-Methods': 'GET, POST, PATCH, OPTIONS', 'Access-Control-Max-Age': '600' } });
+  const res = await handle(req);
+  for (const [h, v] of Object.entries(cors)) res.headers.set(h, v);
+  return res;
+});
+
+async function handle(req: Request): Promise<Response> {
   const u = new URL(req.url);
   const parts = u.pathname.split('/').filter(Boolean);
   const at = parts.indexOf('agent');
   const [resource, id, sub] = parts.slice(at + 1);
-  const key = req.headers.get('x-agent-key') || (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+  const bearer = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+  const key = req.headers.get('x-agent-key') || bearer;
+  // The instructions are also served to signed-in Studio admins, for the "Copy instructions" button.
+  if (req.method === 'GET' && resource === 'skill' && !/^ak_/.test(key) && bearer && await isAdminToken(bearer).catch(() => false))
+    return new Response(SKILL, { headers: { 'Content-Type': 'text/markdown; charset=utf-8', 'Cache-Control': 'no-store' } });
   if (!/^ak_(ro|rw)_[0-9a-f]{64}$/.test(key)) return fail(401, 'Missing or malformed agent key (x-agent-key header)');
-  const { data: k } = await db.from('agent_keys').select('id,name,scope,owner_id,revoked_at').eq('key_hash', await sha256(key)).maybeSingle();
-  if (!k || k.revoked_at) return fail(401, 'Unknown or revoked agent key');
+  const { data: k } = await db.from('agent_keys').select('id,name,scope,owner_id,revoked_at,can_apply,expires_at').eq('key_hash', await sha256(key)).maybeSingle();
+  if (!k || k.revoked_at) return fail(401, `Unknown or revoked agent key. Ask the user for a new prompt from Studio → AI Agents: ${AGENTS_LINK}`);
+  // Keys are pasted into conversations, so they always expire (migration 016, agent_key_life).
+  const expires = new Date(k.expires_at), hoursLeft = (expires.getTime() - Date.now()) / 3600e3;
+  if (hoursLeft <= 0) return fail(401, `KEY_EXPIRED: this key expired on ${expires.toISOString().slice(0, 10)}. Ask the user to press Renew in Studio → AI Agents and paste the new prompt: ${AGENTS_LINK}`);
+  const expiry = { key_expires_at: k.expires_at, ...(hoursLeft < 24 ? { key_warning: `This key expires within a day. Tell the user to press Renew in Studio → AI Agents and paste the new prompt: ${AGENTS_LINK}` } : {}) };
   db.from('agent_keys').update({ last_used_at: new Date().toISOString() }).eq('id', k.id).then(() => {});
   const audit = (action: string, target: string, detail: Json = {}) => db.from('agent_audit').insert({ key_id: k.id, action, target, detail });
+  // Approve (only when the user asked, and the key may apply) or withdraw a suggestion.
+  const review = async (cid: string, approve: boolean, paths: string[] | null, note: unknown, status = 200) => {
+    const { data: r, error } = await db.rpc('agent_review_change', { key_id: k.id, change_id: cid, approve, paths, note: typeof note === 'string' ? note : '' });
+    if (error) {
+      const blocked = /^NOT_ALLOWED: /.test(error.message);
+      return fail(blocked ? 403 : 400, error.message.replace(/^NOT_ALLOWED: /, ''), blocked ? { change_id: cid, review_url: CHANGES_LINK } : undefined);
+    }
+    await audit(approve ? 'approve_change' : 'reject_change', cid, { result: r });
+    const { data: c } = await db.from('changes').select(CHANGE_COLS).eq('id', cid).single();
+    const result = r as Json;
+    const msg = result.status === 'open' ? 'Nothing was applied: every field changed since it was suggested. Re-read and suggest again.'
+      : result.status === 'rejected' ? 'Withdrawn.' : result.status === 'partial' ? 'Partly applied; the outdated fields were skipped.' : 'Applied. It is live now; it was not published as a new post.';
+    return reply({ result, change: c ? changeView(c, k.id) : null, note: msg }, status);
+  };
   const write = req.method !== 'GET';
   if (write && k.scope !== 'rw') return fail(403, 'This is a read-only key');
   let body: Json = {};
@@ -177,34 +204,39 @@ Deno.serve(async req => {
 
   try {
     // ----- read -----
-    if (req.method === 'GET' && (!resource || resource === 'me')) return reply({ key: k.name, scope: k.scope, today: today(), operations: k.scope === 'rw' ? 'read, update places, create/edit drafts' : 'read' });
+    if (req.method === 'GET' && resource === 'skill') return new Response(SKILL, { headers: { 'Content-Type': 'text/markdown; charset=utf-8', 'Cache-Control': 'no-store' } });
+    if (req.method === 'GET' && (!resource || resource === 'me')) return reply({ key: k.name, scope: k.scope, today: today(),
+      operations: k.scope === 'rw' ? `read, suggest changes, create/edit drafts${k.can_apply ? ', apply changes when the user asks' : ''}` : 'read',
+      can_apply: !!k.can_apply, ...expiry, studio: `${SITE}#studio`, review: CHANGES_LINK, agents: AGENTS_LINK });
     if (req.method === 'GET' && resource === 'places' && !id) {
-      const { places, posts } = await loadAll();
+      const [{ places, posts }, open] = await Promise.all([loadAll(), openCounts()]);
       const q = (u.searchParams.get('q') || '').toLowerCase(), city = u.searchParams.get('city'), filter = u.searchParams.get('filter');
-      let rows = places.map(p => placeView(p, posts));
+      let rows = places.map(p => ({ ...placeView(p, posts), open_changes: open[p.id as string] || 0 }));
       if (q) rows = rows.filter(r => [r.name, r.city, ...r.exhibitions.map(e => e.title), ...r.events.map(e => e.title)].join(' ').toLowerCase().includes(q));
       if (city) rows = rows.filter(r => r.city === city);
-      const f: Record<string, (r: ReturnType<typeof placeView>) => boolean> = {
+      const f: Record<string, (r: (typeof rows)[number]) => boolean> = {
         ending_soon: r => ['last_chance', 'ending_soon'].includes(r.state), last_chance: r => r.state === 'last_chance',
         needs_info: r => ['missing', 'ended'].includes(r.state), has_exhibition: r => ['running', 'last_chance', 'ending_soon', 'upcoming'].includes(r.state),
         not_published: r => !!r.current && r.current.status !== 'published', free: r => /^(free|ingyenes)/i.test(String(r.ticket || '')),
         missing_translations: r => [...r.exhibitions, ...r.events].some(e => e.kind === 'post' && e.state !== 'ended' && (e as ReturnType<typeof postItem>).missing_languages.length > 0),
-        has_events: r => r.events.length > 0,
+        has_events: r => r.events.length > 0, has_open_changes: r => r.open_changes > 0,
       };
       if (filter) { if (!f[filter]) return fail(400, `Unknown filter. Use: ${Object.keys(f).join(', ')}`); rows = rows.filter(f[filter]); }
-      return reply({ today: today(), count: rows.length, places: rows.map(r => ({ id: r.id, name: r.name, city: r.city, type: r.type, ticket: r.ticket, state: r.state, current: r.current, events: r.events.length })) });
+      return reply({ today: today(), count: rows.length, places: rows.map(r => ({ id: r.id, name: r.name, city: r.city, type: r.type, ticket: r.ticket, state: r.state, current: r.current, events: r.events.length, open_changes: r.open_changes, studio_url: r.studio_url })) });
     }
     if (req.method === 'GET' && resource === 'places' && id) {
       const { data: p } = await db.from('places').select('*').eq('id', id).maybeSingle();
       if (!p) return fail(404, 'Place not found');
-      const { posts } = await loadAll();
-      return reply({ today: today(), place: { ...placeView(p, posts), active: p.active, program: p.program } });
+      const [{ posts }, { data: open, error }] = await Promise.all([loadAll(), db.from('changes').select(CHANGE_COLS).eq('place_id', id).eq('status', 'open').order('created_at', { ascending: false })]);
+      if (error) throw error;
+      return reply({ today: today(), place: { ...placeView(p, posts), active: p.active, program: p.program, open_changes: (open as Json[]).map(c => changeView(c, k.id)) } });
     }
     if (req.method === 'GET' && resource === 'drafts') {
       const sec = u.searchParams.get('section');
       const { data, error } = await db.from('posts').select(POST_COLS).eq('status', 'draft').is('deleted_at', null).order('created_at', { ascending: false }).limit(500);
       if (error) throw error;
-      return reply({ drafts: (data as Json[]).filter(x => !sec || section(x) === sec).map(x => ({ ...postItem(x), place_id: (x.design as Json)?.placeId || null, created_at: x.created_at })) });
+      return reply({ drafts: (data as Json[]).filter(x => !sec || section(x) === sec).map(x => { const pid = (x.design as Json)?.placeId || null;
+        return { ...postItem(x), place_id: pid, created_at: x.created_at, studio_url: pid ? placeLink(pid) : `${SITE}#studio` }; }) });
     }
     if (req.method === 'GET' && resource === 'posts' && id) {
       const { data } = await db.from('posts').select(POST_COLS).eq('id', id).is('deleted_at', null).maybeSingle();
@@ -216,18 +248,39 @@ Deno.serve(async req => {
         .filter(e => e.state !== 'ended' && e.missing_languages.length);
       return reply({ count: rows.length, posts: rows });
     }
+    if (req.method === 'GET' && resource === 'changes') {
+      const status = u.searchParams.get('status') || 'open', place = u.searchParams.get('place'), mine = u.searchParams.get('mine') === 'true';
+      if (!['open', 'applied', 'partial', 'rejected', 'reviewed', 'all'].includes(status)) return fail(400, 'status: open, applied, partial, rejected, reviewed or all');
+      let q = db.from('changes').select(CHANGE_COLS).order('created_at', { ascending: false }).limit(200);
+      if (status === 'reviewed') q = q.neq('status', 'open'); else if (status !== 'all') q = q.eq('status', status);
+      if (place) q = q.eq('place_id', place);
+      if (mine) q = q.eq('agent_key_id', k.id);
+      if (id) q = q.eq('id', id);
+      const { data, error } = await q;
+      if (error) throw error;
+      const rows = (data as Json[]).map(c => changeView(c, k.id));
+      if (id) return rows[0] ? reply({ change: rows[0] }) : fail(404, 'Suggestion not found');
+      return reply({ count: rows.length, changes: rows, review: CHANGES_LINK });
+    }
 
     // ----- write (rw only) -----
-    if (req.method === 'PATCH' && resource === 'places' && id) {
-      const patch = cleanPlacePatch(body); if (typeof patch === 'string') return fail(400, patch);
-      const { data: before } = await db.from('places').select('*').eq('id', id).eq('active', true).maybeSingle();
-      if (!before) return fail(404, 'Place not found');
-      if (patch.program) (patch.program as Json).dismissed = ((before.program || {}) as Json).dismissed || [];
-      const { data: after, error } = await db.from('places').update(patch).eq('id', id).select('*').single();
-      if (error) return fail(400, 'Update rejected', error.message);
-      if ('website' in patch || 'social_url' in patch || 'name' in patch) await syncSources(after);
-      await audit('update_place', id, { fields: Object.keys(patch) });
-      return reply({ place: after });
+    if (req.method === 'PATCH' && resource === 'places') return fail(410, 'Places are no longer edited directly. Send a suggestion with POST /changes; a person approves it in Studio.');
+    if (req.method === 'POST' && resource === 'changes' && !id) {
+      const t = (body.target || {}) as Json;
+      if (!['place', 'post'].includes(t.type as string) || typeof t.id !== 'string' || !t.id) return fail(400, 'target must be {type: "place" | "post", id}');
+      if (!Array.isArray(body.changes)) return fail(400, 'changes must be a list of {path, after}');
+      if (body.note !== undefined && typeof body.note !== 'string') return fail(400, 'note must be text');
+      const { data: cid, error } = await db.rpc('agent_suggest_change', { key_id: k.id, target_type: t.type, target_id: t.id, changes: body.changes, note: body.note || '', sources: body.sources || [] });
+      if (error) { const dup = /^DUPLICATE: /.test(error.message); return fail(dup ? 409 : 400, error.message.replace(/^DUPLICATE: /, '')); }
+      await audit('suggest_change', String(cid), { target: `${t.type}:${t.id}`, paths: (body.changes as Json[]).map(x => x?.path) });
+      if (body.apply === true) return await review(String(cid), true, null, body.review_note, 201);
+      const { data: c, error: re } = await db.from('changes').select(CHANGE_COLS).eq('id', cid).single();
+      if (re) throw re;
+      return reply({ change: changeView(c, k.id), note: 'Suggested. Nothing changes on the site until someone approves it in Studio.' }, 201);
+    }
+    if (req.method === 'POST' && resource === 'changes' && id && (sub === 'approve' || sub === 'reject')) {
+      if (body.paths !== undefined && (!Array.isArray(body.paths) || body.paths.some(x => typeof x !== 'string'))) return fail(400, 'paths must be a list of paths');
+      return await review(id, sub === 'approve', (body.paths as string[]) || null, body.note);
     }
     if (req.method === 'POST' && resource === 'drafts') {
       const sec = body.section;
@@ -240,7 +293,7 @@ Deno.serve(async req => {
       const { data, error } = await db.from('posts').insert(row).select('id,title,status,design').single();
       if (error) return fail(400, 'Draft rejected', error.message);
       await audit('create_draft', data.id, { section: sec, place_id: p.id, title: data.title });
-      return reply({ draft: data, note: 'Saved as a draft. Publish it in Studio.' }, 201);
+      return reply({ draft: data, studio_url: placeLink(p.id), note: 'Saved as a draft. A person publishes it in Studio.' }, 201);
     }
     if (req.method === 'PATCH' && resource === 'drafts' && id) {
       const { data: cur } = await db.from('posts').select('id,status,deleted_at,design,translations').eq('id', id).maybeSingle();
@@ -253,11 +306,11 @@ Deno.serve(async req => {
       const { data, error } = await db.from('posts').update(fields).eq('id', id).eq('status', 'draft').select('id,title,status').single();
       if (error) return fail(400, 'Update rejected', error.message);
       await audit('update_draft', id, { fields: Object.keys(fields) });
-      return reply({ draft: data });
+      return reply({ draft: data, studio_url: (cur.design as Json)?.placeId ? placeLink((cur.design as Json).placeId) : `${SITE}#studio` });
     }
-    return fail(404, 'Unknown operation', { read: ['GET /me', 'GET /places?filter=&q=&city=', 'GET /places/:id', 'GET /drafts?section=', 'GET /posts/:id', 'GET /reports/missing-translations'], write_rw_only: ['PATCH /places/:id', 'POST /drafts', 'PATCH /drafts/:id'] });
+    return fail(404, 'Unknown operation', { read: ['GET /skill', 'GET /me', 'GET /places?filter=&q=&city=', 'GET /places/:id', 'GET /changes?status=&place=&mine=', 'GET /changes/:id', 'GET /drafts?section=', 'GET /posts/:id', 'GET /reports/missing-translations'], write_rw_only: ['POST /changes', 'POST /changes/:id/approve', 'POST /changes/:id/reject', 'POST /drafts', 'PATCH /drafts/:id'] });
   } catch (e) {
     console.error('agent', e);
     return fail(500, 'Server error');
   }
-});
+}

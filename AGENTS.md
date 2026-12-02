@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guide for AI coding and editorial agents working in this repository (Claude, Codex, Cursor and others).
+Guide for any AI coding or editorial agent working in this repository.
 
 ## Project
 
@@ -34,4 +34,8 @@ python3 -m unittest discover -s tests -p 'test_monitor.py'
 ## Editorial data (Studio)
 
 To read or prepare places, exhibitions, events, drafts and translations, use the skill in
-[`.agents/skills/artsy-studio/SKILL.md`](.agents/skills/artsy-studio/SKILL.md). It talks to the `agent` Edge Function with a scoped key (`ak_ro_…` read-only or `ak_rw_…` read-write) using `curl` only. Agents never publish, send newsletters or delete; a human publishes in Studio.
+[`.agents/skills/artsy-studio/SKILL.md`](.agents/skills/artsy-studio/SKILL.md). It loads its instructions from the `agent` Edge Function (`GET /skill`) and talks to it with a scoped key (`ak_ro_…` read-only or `ak_rw_…` read-write) using `curl` only. Agents read, suggest changes to live places and posts, and create drafts; a person approves suggestions and publishes in Studio. Agents never publish, send newsletters or delete.
+
+- The instructions live in `supabase/functions/agent/skill.ts` and are deployed with the function. Keep them in step with `index.ts`.
+- Suggestions are the `changes` table (`supabase/migrations/016_changes.sql`): `suggest_change`, `review_change`, `save_change`, `revert_change`. Field paths and validation are defined there, once, for Studio and agents alike. An agent may approve a change itself only when its user asks and an admin allowed the key (`set_agent_key_apply`).
+- Keys are created, renewed and disconnected in Studio → AI Agents (`create_agent_key`, `rotate_agent_key`, `revoke_agent_key`). The key travels in the prompt the user pastes into the agent, so every key expires after 7 days (`agent_key_life`). Never commit a key.
