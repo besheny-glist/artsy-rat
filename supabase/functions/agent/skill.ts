@@ -85,7 +85,7 @@ A suggestion and a draft are separate records. If a suggestion is refused or see
 
 ## When the user points at an item
 
-Each item in Review has a Copy link for agent button, so the user may paste a line such as "ARTsy RAT suggestion for ...: https://.../#studio/review/ID" and say what to change. The ID at the end of the link (a UUID) is all you need:
+Each item in Review has a # link to itself, so the user may paste a link such as https://.../#studio/review/ID and say what to change. The ID at the end of the link (a UUID) is all you need:
 - Read it first: GET /changes/ID for a suggestion. If that answers 404, it is a draft: read it with GET /posts/ID.
 - To change an open suggestion of yours: suggest again with the fix (all fields for that item in one request), then withdraw the old one with POST /changes/ID/reject and a note such as "Replaced by NEW_ID". Report both ids.
 - To change a draft: PATCH /drafts/ID with only the fields to change.
