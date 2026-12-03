@@ -61,9 +61,10 @@ Anything already live (place details, spreadsheet programmes, published posts) c
 
 Paths for a place (target type "place", id from /places):
 - name, type, city, website, social_url, map_url, ticket
-- program.new: add a programme, {"title", "start", "end", "dates", "artist", "curator", "description", "url", "notes"}; title is required.
+- program.new: add a programme, {"title", "start", "end", "dates", "artist", "curator", "description", "url", "notes", "translations"}; title is required. translations is {"en": {"title", "description"}, "ru": {...}}.
 - program.ID.FIELD, where FIELD is title, start, end, dates, artist, curator, description, url or notes.
 - program.ID.dismissed: true hides an ended or wrong programme, false brings a hidden one back.
+- program.ID.translations.LANG.FIELD: a programme's title or description in another language. LANG is en, hu or ru; FIELD is title or description; null removes it. GET /places/ID shows each programme's translations.
 
 Paths for a post (target type "post", id is the post id):
 - title, summary, body, source, links (a list of {"label", "url"}), images (up to 12 https links)
@@ -71,7 +72,25 @@ Paths for a post (target type "post", id is the post id):
 - exhibition.startDate, exhibition.endDate (YYYY-MM-DD), exhibition.category, exhibition.free, exhibition.first (true or false)
 Posts written in rich text cannot take a body suggestion: say so and suggest the other fields.
 
-The reply contains the suggestion and its review_url. Errors: 400 means the input is wrong (fix it, don't retry blindly); 409 means the same suggestion is already open; 403 means the key may not do this.
+The reply contains the suggestion (with its id and status) and its review_url. Errors: 400 means the input is wrong (fix it, don't retry blindly); 409 means the same suggestion is already open; 403 means the key may not do this.
+
+## Where people review your work
+
+Everything waiting for a person is in one place: Studio → Review ({{SITE}}#studio/review). It has three sections:
+- Suggested changes: your suggestions, showing old and new values side by side, with your note and sources. The editor ticks fields and approves or rejects them there.
+- Submissions: material sent in by people through the site (not by agents).
+- Drafts to publish: your drafts and everyone else's, each with an Open draft button.
+The review_url in each reply ({{SITE}}#studio/review/ID) opens Review and highlights that exact item. All Places shows a "to review" badge on each place that has items waiting.
+A suggestion and a draft are separate records. If a suggestion is refused or seems lost, don't create a draft instead unless the editor asks for one.
+
+## When the user points at an item
+
+Each item in Review has a Copy link for agent button, so the user may paste a line such as "ARTsy RAT suggestion for ...: https://.../#studio/review/ID" and say what to change. The ID at the end of the link (a UUID) is all you need:
+- Read it first: GET /changes/ID for a suggestion. If that answers 404, it is a draft: read it with GET /posts/ID.
+- To change an open suggestion of yours: suggest again with the fix (all fields for that item in one request), then withdraw the old one with POST /changes/ID/reject and a note such as "Replaced by NEW_ID". Report both ids.
+- To change a draft: PATCH /drafts/ID with only the fields to change.
+- If the suggestion was already applied or rejected, say so and suggest a new change if the user still wants it.
+A reply with status "open" means the suggestion is recorded and listed under Suggested changes; GET /changes/ID confirms it. If you can see Studio yourself (a signed-in browser) and it is not there, say: "The API recorded the suggestion as open, but I couldn't find it in Studio." Give the suggestion id.
 
 ## Applying a change when the user asks (rw key with can_apply)
 
@@ -87,7 +106,7 @@ If the key may not apply (403), say so and give the review link; an admin can sw
 New exhibitions and events are drafts, not suggestions:
 - POST /drafts: {"section": "exhibitions" or "events", "place_id", "language": "hu" | "en" | "ru", "title", "summary", "body", "source", "links", "images", "translations": {"en": {"title", "summary", "body"}}, "exhibition": {"startDate", "endDate", "category", "free", "first"}}. Venue and map come from the place.
 - PATCH /drafts/ID: the same fields, drafts only; translations are merged per language.
-Drafts show up on the place in Studio, where a person presses Publish.
+Drafts show up in Studio → Review → Drafts to publish (and on the place), where a person opens them and presses Publish.
 
 ## How to work
 
@@ -95,12 +114,14 @@ Drafts show up on the place in Studio, where a person presses Publish.
 - Before suggesting for a place, read it (GET /places/ID, including open_changes) and your rejected suggestions (GET /changes?status=rejected&place=ID&mine=true). Never repeat an open or rejected suggestion; read the reviewer's note.
 - One suggestion per item: all fields for one place or one post go into one request.
 - If a task would create more than 20 suggestions or drafts, say how many and ask before starting.
-- Research: use at least two sources for each fact, preferring the venue's own site, then exindex.hu, then press. Put the links in sources (for drafts: links). If sources disagree, use the venue's date and say so in the note. If nothing is confirmed, leave the field out and report it.
+- Research: start with the venue's official website, then exindex.hu, then press, and confirm each fact in at least two sources. Put the links in sources (for drafts: links). If sources disagree, use the venue's date and say so in the note. If nothing is confirmed, leave the field out and report it.
 - Dates are YYYY-MM-DD, Budapest calendar. startDate is the first public day; mention an opening night in the text.
-- Write descriptions in your own words, 2 or 3 sentences; never copy gallery text. Hungarian venues get Hungarian text unless asked otherwise, and Hungarian text needs a native speaker's check: say so.
+- Source copy: keep names, titles, dates and facts exactly as the venue publishes them, and stay close to the venue's own wording. Quote only short passages; for longer text, condense it closely instead of pasting whole paragraphs. Edit only what clarity or the Studio fields need (plain text, a short description of 2 to 4 sentences).
+- Languages: for Hungarian venues, give every title, summary and description in Hungarian, English and Russian. Use the venue's official translations where they exist and say so; translate the rest yourself. Hungarian copy needs a native speaker's check: say so in the note.
+- Put each language in its own field, never in the note: a draft's language plus translations.en/hu/ru, a post's translations.en/hu/ru, and a programme's program.ID.translations.LANG.title and .description (for a new programme, its "translations" object). The programme's own title and description stay in the venue's language. The note is only for your comments to the reviewer: sources, doubts, what to check.
 - Images: only https links the venue publishes for press; otherwise none.
 - Say exactly what happened: suggested, drafted, or applied (only after an approve call succeeded). Never say something was published.
-- Finish with a short summary: what you suggested or drafted, what you skipped and why, and where to review it (each reply has a review_url; all open suggestions: {{SITE}}#studio/changes).
+- Finish with a short summary: what you suggested or drafted (with each id and status), what you skipped and why, and where to review it: each item's review_url, in Studio → Review under Suggested changes or Drafts to publish ({{SITE}}#studio/review).
 
 ## Not possible through the API
 

@@ -7,7 +7,7 @@ window.backend = (()=>{
   if(!ready)throw Error('NOT_CONFIGURED');
   const res=await fetch(config.supabaseUrl+path,{method,headers:{apikey:config.supabaseAnonKey,'Content-Type':'application/json',...(auth&&session?{Authorization:'Bearer '+session.access_token}:{}),...headers},body:body===undefined?undefined:JSON.stringify(body)});
   const text=await res.text();let data;try{data=text?JSON.parse(text):null;}catch{data=null;}
-  if(!res.ok){const e=Error('REQUEST_FAILED');e.status=res.status;e.code=typeof data?.error_code==='string'?data.error_code:typeof data?.code==='string'?data.code:'';throw e;}return data;
+  if(!res.ok){const e=Error('REQUEST_FAILED');e.status=res.status;e.code=typeof data?.error_code==='string'?data.error_code:typeof data?.code==='string'?data.code:'';e.detail=typeof data?.message==='string'?data.message:'';throw e;}return data;
  }
  return {ready,get session(){return session;},
  async initialize(){if(!ready)return; const p=new URLSearchParams(location.hash.slice(1));if(p.has('access_token')&&p.has('refresh_token')){persist({access_token:p.get('access_token'),refresh_token:p.get('refresh_token')});history.replaceState(null,'',location.pathname+location.search+'#account');}
@@ -22,6 +22,7 @@ window.backend = (()=>{
  socialRows:(table,query='')=>request('/rest/v1/'+table+'?select=*'+query),
  socialSave:(table,row,conflict)=>request('/rest/v1/'+table+(conflict?'?on_conflict='+conflict:''),{method:'POST',body:row,headers:{Prefer:conflict?'resolution=merge-duplicates,return=representation':'return=representation'}}),
  rpc:(name,body={})=>request('/rest/v1/rpc/'+name,{method:'POST',body}),
+ changes:(query='')=>request('/rest/v1/changes?select=*,outdated_paths'+query),
  posts:()=>request('/rest/v1/rpc/public_catalog',{method:'POST',body:{}}),
  importedState:()=>request('/rest/v1/rpc/imported_story_state',{method:'POST',body:{},auth:false}),
  drafts:()=>request('/rest/v1/posts?select=*&order=created_at.desc'),

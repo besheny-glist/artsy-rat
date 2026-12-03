@@ -15,7 +15,9 @@ const db = createClient(url, serviceKey, { auth: { persistSession: false } });
 const SITE = (Deno.env.get('SITE_URL') || 'https://artsyrat.eu/').replace(/\/?$/, '/');
 const ORIGINS = [new URL(SITE).origin, 'http://localhost:4173', 'http://127.0.0.1:4173'];
 const placeLink = (id: unknown) => `${SITE}#studio/places/${encodeURIComponent(String(id))}`;
-const CHANGES_LINK = `${SITE}#studio/changes`;
+// Studio → Review is the one inbox for suggestions, submissions and drafts; /ID opens that item there.
+const CHANGES_LINK = `${SITE}#studio/review`;
+const reviewLink = (id: unknown) => `${CHANGES_LINK}/${encodeURIComponent(String(id))}`;
 const AGENTS_LINK = `${SITE}#studio/agents`;
 // The skill names this deployment's own API and site, never a hard-coded server.
 const SKILL = SKILL_TEXT.replaceAll('{{API}}', `${url}/functions/v1/agent`).replaceAll('{{SITE}}', SITE);
@@ -72,21 +74,29 @@ function postItem(x: Json) {
     status: x.status, language: x.language, translations, missing_languages: LANGS.filter(l => l !== x.language && !translations.includes(l)), source: x.source || '' };
 }
 async function loadAll() {
-  const [{ data: places, error: pe }, { data: posts, error: se }] = await Promise.all([
+  const [{ data: places, error: pe }, { data: posts, error: se }, { data: tr }] = await Promise.all([
     db.from('places').select('*').eq('active', true).order('name'),
     db.from('posts').select(POST_COLS).is('deleted_at', null).limit(5000),
+    db.from('translations').select('place_id,item_id,lang,field,value').eq('kind', 'program').limit(20000),
   ]);
   if (pe || se) throw new Error('Database unavailable');
-  return { places: places as Json[], posts: posts as Json[] };
+  // Programme translations (migration 018): "placeId|programmeId" -> { en: { title, description }, ... }
+  const translations = new Map<string, Json>();
+  for (const t of (tr || []) as Json[]) {
+    const key = `${t.place_id}|${t.item_id}`, all = translations.get(key) || {};
+    all[t.lang as string] = { ...((all[t.lang as string] as Json) || {}), [t.field as string]: t.value };
+    translations.set(key, all);
+  }
+  return { places: places as Json[], posts: posts as Json[], translations };
 }
-function placeView(p: Json, posts: Json[]) {
+function placeView(p: Json, posts: Json[], translations = new Map<string, Json>()) {
   const name = String(p.name).toLowerCase();
   const mine = (sec: string) => posts.filter(x => section(x) === sec && (((x.design as Json)?.placeId === p.id) || (!(x.design as Json)?.placeId && String(((x.design as Json)?.exhibition as Json)?.venue || '').toLowerCase().includes(name)))).map(postItem);
   const exPosts = mine('exhibitions');
   const taken = new Set(exPosts.map(e => String(e.title).trim().toLowerCase()));
   const program = (p.program || {}) as Json;
   const programmes = [program, ...((program.other_programs as Json[]) || [])].filter(v => v?.title && !taken.has(String(v.title).trim().toLowerCase()))
-    .map(v => ({ kind: 'programme', id: v.id || null, status: 'not_published', title: v.title, ...(v.start || v.end ? { start: String(v.start || ''), end: String(v.end || '') } : parseRange(String(v.dates || ''))), dates: v.dates || '', artist: v.artist || '', curator: v.curator || '', description: v.description || '', url: v.url || '' }));
+    .map(v => ({ kind: 'programme', id: v.id || null, status: 'not_published', title: v.title, translations: translations.get(`${p.id}|${v.id}`) || {}, ...(v.start || v.end ? { start: String(v.start || ''), end: String(v.end || '') } : parseRange(String(v.dates || ''))), dates: v.dates || '', artist: v.artist || '', curator: v.curator || '', description: v.description || '', url: v.url || '' }));
   const exhibitions = [...exPosts, ...programmes].map(e => ({ ...e, state: state(e) }));
   const by = (k: 'start' | 'end', dir = 1) => (a: Json, b: Json) => String(a[k] || '9999').localeCompare(String(b[k] || '9999')) * dir;
   const current = (exhibitions.filter(e => ['running', 'last_chance', 'ending_soon'].includes(e.state)).sort(by('end'))[0])
@@ -135,7 +145,7 @@ function changeView(c: Json, keyId: string) {
     outdated: c.outdated_paths || [], changes: c.changes, applied: c.applied_paths, note: c.note, sources: c.sources,
     author: c.author_label, by_this_key: c.agent_key_id === keyId, created_at: c.created_at,
     reviewed_at: c.reviewed_at, reviewer: c.reviewer_label || null, review_note: c.review_note || null, details_trimmed: c.trimmed,
-    review_url: c.place_id ? placeLink(c.place_id) : CHANGES_LINK };
+    review_url: reviewLink(c.id) };
 }
 async function openCounts() {
   const { data, error } = await db.from('changes').select('place_id').eq('status', 'open').limit(5000);
@@ -188,7 +198,7 @@ async function handle(req: Request): Promise<Response> {
     const { data: r, error } = await db.rpc('agent_review_change', { key_id: k.id, change_id: cid, approve, paths, note: typeof note === 'string' ? note : '' });
     if (error) {
       const blocked = /^NOT_ALLOWED: /.test(error.message);
-      return fail(blocked ? 403 : 400, error.message.replace(/^NOT_ALLOWED: /, ''), blocked ? { change_id: cid, review_url: CHANGES_LINK } : undefined);
+      return fail(blocked ? 403 : 400, error.message.replace(/^NOT_ALLOWED: /, ''), blocked ? { change_id: cid, review_url: reviewLink(cid) } : undefined);
     }
     await audit(approve ? 'approve_change' : 'reject_change', cid, { result: r });
     const { data: c } = await db.from('changes').select(CHANGE_COLS).eq('id', cid).single();
@@ -209,9 +219,9 @@ async function handle(req: Request): Promise<Response> {
       operations: k.scope === 'rw' ? `read, suggest changes, create/edit drafts${k.can_apply ? ', apply changes when the user asks' : ''}` : 'read',
       can_apply: !!k.can_apply, ...expiry, studio: `${SITE}#studio`, review: CHANGES_LINK, agents: AGENTS_LINK });
     if (req.method === 'GET' && resource === 'places' && !id) {
-      const [{ places, posts }, open] = await Promise.all([loadAll(), openCounts()]);
+      const [{ places, posts, translations }, open] = await Promise.all([loadAll(), openCounts()]);
       const q = (u.searchParams.get('q') || '').toLowerCase(), city = u.searchParams.get('city'), filter = u.searchParams.get('filter');
-      let rows = places.map(p => ({ ...placeView(p, posts), open_changes: open[p.id as string] || 0 }));
+      let rows = places.map(p => ({ ...placeView(p, posts, translations), open_changes: open[p.id as string] || 0 }));
       if (q) rows = rows.filter(r => [r.name, r.city, ...r.exhibitions.map(e => e.title), ...r.events.map(e => e.title)].join(' ').toLowerCase().includes(q));
       if (city) rows = rows.filter(r => r.city === city);
       const f: Record<string, (r: (typeof rows)[number]) => boolean> = {
@@ -227,9 +237,9 @@ async function handle(req: Request): Promise<Response> {
     if (req.method === 'GET' && resource === 'places' && id) {
       const { data: p } = await db.from('places').select('*').eq('id', id).maybeSingle();
       if (!p) return fail(404, 'Place not found');
-      const [{ posts }, { data: open, error }] = await Promise.all([loadAll(), db.from('changes').select(CHANGE_COLS).eq('place_id', id).eq('status', 'open').order('created_at', { ascending: false })]);
+      const [{ posts, translations }, { data: open, error }] = await Promise.all([loadAll(), db.from('changes').select(CHANGE_COLS).eq('place_id', id).eq('status', 'open').order('created_at', { ascending: false })]);
       if (error) throw error;
-      return reply({ today: today(), place: { ...placeView(p, posts), active: p.active, program: p.program, open_changes: (open as Json[]).map(c => changeView(c, k.id)) } });
+      return reply({ today: today(), place: { ...placeView(p, posts, translations), active: p.active, program: p.program, open_changes: (open as Json[]).map(c => changeView(c, k.id)) } });
     }
     if (req.method === 'GET' && resource === 'drafts') {
       const sec = u.searchParams.get('section');
@@ -249,7 +259,7 @@ async function handle(req: Request): Promise<Response> {
       return reply({ count: rows.length, posts: rows });
     }
     if (req.method === 'GET' && resource === 'changes') {
-      const status = u.searchParams.get('status') || 'open', place = u.searchParams.get('place'), mine = u.searchParams.get('mine') === 'true';
+      const status = u.searchParams.get('status') || (id ? 'all' : 'open'), place = u.searchParams.get('place'), mine = u.searchParams.get('mine') === 'true';
       if (!['open', 'applied', 'partial', 'rejected', 'reviewed', 'all'].includes(status)) return fail(400, 'status: open, applied, partial, rejected, reviewed or all');
       let q = db.from('changes').select(CHANGE_COLS).order('created_at', { ascending: false }).limit(200);
       if (status === 'reviewed') q = q.neq('status', 'open'); else if (status !== 'all') q = q.eq('status', status);
@@ -293,7 +303,7 @@ async function handle(req: Request): Promise<Response> {
       const { data, error } = await db.from('posts').insert(row).select('id,title,status,design').single();
       if (error) return fail(400, 'Draft rejected', error.message);
       await audit('create_draft', data.id, { section: sec, place_id: p.id, title: data.title });
-      return reply({ draft: data, studio_url: placeLink(p.id), note: 'Saved as a draft. A person publishes it in Studio.' }, 201);
+      return reply({ draft: data, review_url: reviewLink(data.id), studio_url: placeLink(p.id), note: 'Saved as a draft. A person publishes it in Studio → Review → Drafts to publish.' }, 201);
     }
     if (req.method === 'PATCH' && resource === 'drafts' && id) {
       const { data: cur } = await db.from('posts').select('id,status,deleted_at,design,translations').eq('id', id).maybeSingle();
@@ -306,7 +316,7 @@ async function handle(req: Request): Promise<Response> {
       const { data, error } = await db.from('posts').update(fields).eq('id', id).eq('status', 'draft').select('id,title,status').single();
       if (error) return fail(400, 'Update rejected', error.message);
       await audit('update_draft', id, { fields: Object.keys(fields) });
-      return reply({ draft: data, studio_url: (cur.design as Json)?.placeId ? placeLink((cur.design as Json).placeId) : `${SITE}#studio` });
+      return reply({ draft: data, review_url: reviewLink(id), studio_url: (cur.design as Json)?.placeId ? placeLink((cur.design as Json).placeId) : `${SITE}#studio` });
     }
     return fail(404, 'Unknown operation', { read: ['GET /skill', 'GET /me', 'GET /places?filter=&q=&city=', 'GET /places/:id', 'GET /changes?status=&place=&mine=', 'GET /changes/:id', 'GET /drafts?section=', 'GET /posts/:id', 'GET /reports/missing-translations'], write_rw_only: ['POST /changes', 'POST /changes/:id/approve', 'POST /changes/:id/reject', 'POST /drafts', 'PATCH /drafts/:id'] });
   } catch (e) {
