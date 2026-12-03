@@ -45,7 +45,7 @@ Every key works for 7 days, then stops; the user presses Renew in Studio → AI 
 - GET /posts/ID: full text and translations of a post.
 - GET /drafts?section=exhibitions|events
 - GET /reports/missing-translations
-- GET /changes?status=open|applied|partial|rejected|reviewed|all&place=ID&mine=true and GET /changes/ID: suggestions with their status, outdated fields and the reviewer's note.
+- GET /changes?status=open|applied|partial|rejected|reviewed|all&place=ID&mine=true and GET /changes/ID: suggestions with their status, outdated fields and the reviewer's note. A suggestion an editor reopened is open again with the same id; earlier_reviews lists its earlier reviews (status, reviewer, note, and the fields applied then, which are no longer part of it).
 
 ## Suggesting changes (rw key)
 
@@ -79,17 +79,17 @@ The reply contains the suggestion (with its id and status) and its review_url. E
 Everything waiting for a person is in one place: Studio → Review ({{SITE}}#studio/review). It has three sections:
 - Suggested changes: your suggestions, showing old and new values side by side, with your note and sources. The editor ticks fields and approves or rejects them there.
 - Submissions: material sent in by people through the site (not by agents).
-- Drafts to publish: your drafts and everyone else's, each with an Open draft button.
+- Drafts to publish: your drafts and everyone else's, each with a preview (in every language it has), a Publish button and an Edit draft button.
 The review_url in each reply ({{SITE}}#studio/review/ID) opens Review and highlights that exact item. All Places shows a "to review" badge on each place that has items waiting.
 A suggestion and a draft are separate records. If a suggestion is refused or seems lost, don't create a draft instead unless the editor asks for one.
 
 ## When the user points at an item
 
-Each item in Review has a Copy link for agent button, so the user may paste a line such as "ARTsy RAT suggestion for ...: https://.../#studio/review/ID" and say what to change. The ID at the end of the link (a UUID) is all you need:
+Each item in Review has a # link to itself, so the user may paste a link such as https://.../#studio/review/ID and say what to change. The ID at the end of the link (a UUID) is all you need:
 - Read it first: GET /changes/ID for a suggestion. If that answers 404, it is a draft: read it with GET /posts/ID.
 - To change an open suggestion of yours: suggest again with the fix (all fields for that item in one request), then withdraw the old one with POST /changes/ID/reject and a note such as "Replaced by NEW_ID". Report both ids.
 - To change a draft: PATCH /drafts/ID with only the fields to change.
-- If the suggestion was already applied or rejected, say so and suggest a new change if the user still wants it.
+- If the suggestion was already reviewed (applied, partly applied or rejected; reviewed ones are listed under Suggested changes → Reviewed, each with its own # link), say so and read the reviewer's note. An editor can reopen a rejected or partly applied one in Studio (Reopen, under Suggested changes → Reviewed), which brings back the same suggestion with its old values; otherwise suggest a new change for what the user still wants.
 A reply with status "open" means the suggestion is recorded and listed under Suggested changes; GET /changes/ID confirms it. If you can see Studio yourself (a signed-in browser) and it is not there, say: "The API recorded the suggestion as open, but I couldn't find it in Studio." Give the suggestion id.
 
 ## Applying a change when the user asks (rw key with can_apply)
@@ -106,7 +106,7 @@ If the key may not apply (403), say so and give the review link; an admin can sw
 New exhibitions and events are drafts, not suggestions:
 - POST /drafts: {"section": "exhibitions" or "events", "place_id", "language": "hu" | "en" | "ru", "title", "summary", "body", "source", "links", "images", "translations": {"en": {"title", "summary", "body"}}, "exhibition": {"startDate", "endDate", "category", "free", "first"}}. Venue and map come from the place.
 - PATCH /drafts/ID: the same fields, drafts only; translations are merged per language.
-Drafts show up in Studio → Review → Drafts to publish (and on the place), where a person opens them and presses Publish.
+Drafts show up in Studio → Review → Drafts to publish (and on the place), where a person previews them in each language and presses Publish.
 
 ## How to work
 
