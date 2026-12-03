@@ -7,12 +7,17 @@
 -- what was live when it was suggested ("before"): a field that changed since shows as outdated and is
 -- skipped if approved. Once a change is trimmed (change_keep() after review) its values are gone and it
 -- can no longer be reopened.
+-- Reviewed suggestions now keep their values for 30 days (was 1 day in 016), so they can be reopened or
+-- reverted for a month. Ones already trimmed stay trimmed: their values are gone.
+-- Safe to run again (it was first published keeping 1 day).
 -- Every earlier review is kept in `reviews`: [{status, reviewer, reviewed_at, note, applied, reopened_by, reopened_at}].
 begin;
 
-alter table public.changes add column reviews jsonb not null default '[]'::jsonb check(jsonb_typeof(reviews)='array');
+create or replace function public.change_keep() returns interval language sql immutable set search_path='' as $$select interval '30 days'$$;
 
-create function public.reopen_change(change_id uuid) returns jsonb language plpgsql security definer set search_path='' as $$
+alter table public.changes add column if not exists reviews jsonb not null default '[]'::jsonb check(jsonb_typeof(reviews)='array');
+
+create or replace function public.reopen_change(change_id uuid) returns jsonb language plpgsql security definer set search_path='' as $$
 declare c public.changes; dup uuid; keep jsonb; done jsonb;
 begin
  if not public.is_admin() then raise exception 'Administrator required';end if;

@@ -11,6 +11,7 @@ set local role authenticated;
 do $$declare pl text; t0 text; m0 text; c uuid; r jsonb; row public.changes;
 begin
  if not public.is_admin() then raise exception 'Admin context required';end if;
+ if public.change_keep()<>interval '30 days' then raise exception 'Reviewed values should be kept 30 days';end if;
  select id,ticket,map_url into pl,t0,m0 from public.places where active order by name limit 1;
 
  -- 1. Rejected: reopened with all its fields and the old review in history; approving then applies it.
