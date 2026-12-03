@@ -1,8 +1,13 @@
 'use strict';
 window.backend = (()=>{
  const config=window.ARTSY_CONFIG||{}; const ready=!!(config.supabaseUrl&&config.supabaseAnonKey);
- let session=null;try{session=JSON.parse(sessionStorage.getItem('artsy-session')||'null');}catch{}
- const persist=s=>{session=s;try{s?sessionStorage.setItem('artsy-session',JSON.stringify(s)):sessionStorage.removeItem('artsy-session');}catch{}};
+ // The login is kept in localStorage, so it is shared by every tab and survives a browser restart (Log out clears it).
+ // Older logins in this tab's sessionStorage are picked up once and moved; sessionStorage is used only if localStorage is blocked.
+ const SESSION_KEY='artsy-session',store=name=>{try{return globalThis[name]||null;}catch{return null;}};
+ let session=null;for(const name of ['localStorage','sessionStorage']){try{const v=store(name)?.getItem(SESSION_KEY);if(v){session=JSON.parse(v);break;}}catch{}}
+ const persist=s=>{session=s;const v=s?JSON.stringify(s):null;let kept=false;try{const l=store('localStorage');if(l){v?l.setItem(SESSION_KEY,v):l.removeItem(SESSION_KEY);kept=!!v;}}catch{}try{const t=store('sessionStorage');if(t){v&&!kept?t.setItem(SESSION_KEY,v):t.removeItem(SESSION_KEY);}}catch{}};
+ // Another tab signed in, refreshed the token or logged out: follow it, so no tab keeps a stale refresh token.
+ try{globalThis.addEventListener?.('storage',e=>{if(e.key===SESSION_KEY){try{session=JSON.parse(e.newValue||'null');}catch{session=null;}}});}catch{}
  async function request(path,{method='GET',body,auth=true,headers={}}={}){
   if(!ready)throw Error('NOT_CONFIGURED');
   const res=await fetch(config.supabaseUrl+path,{method,headers:{apikey:config.supabaseAnonKey,'Content-Type':'application/json',...(auth&&session?{Authorization:'Bearer '+session.access_token}:{}),...headers},body:body===undefined?undefined:JSON.stringify(body)});
@@ -11,7 +16,7 @@ window.backend = (()=>{
  }
  return {ready,get session(){return session;},
  async initialize(){if(!ready)return; const p=new URLSearchParams(location.hash.slice(1));if(p.has('access_token')&&p.has('refresh_token')){persist({access_token:p.get('access_token'),refresh_token:p.get('refresh_token')});history.replaceState(null,'',location.pathname+location.search+'#account');}
- if(session){try{const refreshed=await request('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:session.refresh_token},auth:false});persist(refreshed);}catch{persist(null);}}},
+ if(session){const used=session.refresh_token;try{const refreshed=await request('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:used},auth:false});persist(refreshed);}catch{/* another tab may have refreshed the shared login meanwhile: keep its token, log out only if ours was the latest */let now=null;try{now=JSON.parse(store('localStorage')?.getItem(SESSION_KEY)||'null');}catch{}if(now?.refresh_token&&now.refresh_token!==used)session=now;else persist(null);}}},
  async login(email,password){persist(await request('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password},auth:false}));},
  async signup(email,password){const result=await request('/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',auth:false,body:{email,password}});if(result?.access_token)persist(result);return result;},
  reset:email=>request('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',auth:false,body:{email}}),
