@@ -45,7 +45,7 @@ Every key works for 7 days, then stops; the user presses Renew in Studio → AI 
 - GET /posts/ID: full text and translations of a post.
 - GET /drafts?section=exhibitions|events
 - GET /reports/missing-translations
-- GET /changes?status=open|applied|partial|rejected|reviewed|all&place=ID&mine=true and GET /changes/ID: suggestions with their status, outdated fields and the reviewer's note.
+- GET /changes?status=open|applied|partial|rejected|reviewed|all&place=ID&mine=true and GET /changes/ID: suggestions with their status, outdated fields and the reviewer's note. A suggestion an editor reopened is open again with the same id; earlier_reviews lists its earlier reviews (status, reviewer, note, and the fields applied then, which are no longer part of it).
 
 ## Suggesting changes (rw key)
 
@@ -89,7 +89,7 @@ Each item in Review has a # link to itself, so the user may paste a link such as
 - Read it first: GET /changes/ID for a suggestion. If that answers 404, it is a draft: read it with GET /posts/ID.
 - To change an open suggestion of yours: suggest again with the fix (all fields for that item in one request), then withdraw the old one with POST /changes/ID/reject and a note such as "Replaced by NEW_ID". Report both ids.
 - To change a draft: PATCH /drafts/ID with only the fields to change.
-- If the suggestion was already reviewed (applied, partly applied or rejected; reviewed ones are listed under Suggested changes → Reviewed, each with its own # link), say so, read the reviewer's note, and suggest a new change for what the user still wants.
+- If the suggestion was already reviewed (applied, partly applied or rejected; reviewed ones are listed under Suggested changes → Reviewed, each with its own # link), say so and read the reviewer's note. An editor can reopen a rejected or partly applied one in Studio (Reopen, under Suggested changes → Reviewed), which brings back the same suggestion with its old values; otherwise suggest a new change for what the user still wants.
 A reply with status "open" means the suggestion is recorded and listed under Suggested changes; GET /changes/ID confirms it. If you can see Studio yourself (a signed-in browser) and it is not there, say: "The API recorded the suggestion as open, but I couldn't find it in Studio." Give the suggestion id.
 
 ## Applying a change when the user asks (rw key with can_apply)

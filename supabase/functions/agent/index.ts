@@ -145,7 +145,7 @@ function changeView(c: Json, keyId: string) {
     outdated: c.outdated_paths || [], changes: c.changes, applied: c.applied_paths, note: c.note, sources: c.sources,
     author: c.author_label, by_this_key: c.agent_key_id === keyId, created_at: c.created_at,
     reviewed_at: c.reviewed_at, reviewer: c.reviewer_label || null, review_note: c.review_note || null, details_trimmed: c.trimmed,
-    review_url: reviewLink(c.id) };
+    earlier_reviews: c.reviews || [], review_url: reviewLink(c.id) };
 }
 async function openCounts() {
   const { data, error } = await db.from('changes').select('place_id').eq('status', 'open').limit(5000);
