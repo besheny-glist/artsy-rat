@@ -254,7 +254,7 @@ dialog{background:#f1f1f3}.theme-paper{background:#f1f1f3}
 #studio .format-toolbar{display:flex;flex-wrap:wrap;gap:4px;padding:8px;background:#e8e8ed;border-radius:8px 8px 0 0;margin-top:20px}
 #studio .format-toolbar button{width:auto;margin:0;padding:8px 10px;border:0;border-radius:4px;font-size:12px;background:transparent}
 #studio .format-toolbar button:hover{background:white}
-#studio .rich-editor{min-height:300px;background:white;padding:24px;line-height:1.75;border:1px solid #c9c9cf;border-radius:0 0 8px 8px}
+#studio .rich-editor{min-height:300px;background:white;padding:24px;line-height:1.75;border:1px solid #c9c9cf;border-radius:0 0 8px 8px;resize:vertical;overflow:auto}
 .editor-settings{border-bottom:1px solid #c9c9cf;padding:16px 0}
 .editor-settings[open]>summary{margin-bottom:14px}
 #post-form .upload-zone{padding:20px;border:1px dashed #888894;background:white;border-radius:8px}
