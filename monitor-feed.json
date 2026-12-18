@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T12:48:33.333256+00:00",
+  "generated_at": "2026-12-18T22:01:15.742160+00:00",
   "schedule": "06:17 / 18:17 UTC",
   "sources": [
     {
@@ -12,7 +12,7 @@
       "enabled": true,
       "place_id": "place-82851e16-98a6-4464-ac97-c557ab6db085",
       "retired": false,
-      "checked_at": "2026-12-18T12:46:54.366332+00:00",
+      "checked_at": "2026-12-18T21:59:49.529769+00:00",
       "status": "ok",
       "count": 3,
       "fingerprint": "895e1895eda0758953b81320cf20dbb1a74efad56fe25c7fe80ba0465a6eee72"
@@ -27,7 +27,7 @@
       "enabled": true,
       "place_id": "place-ed21c9537004b9633162",
       "retired": false,
-      "checked_at": "2026-12-18T12:46:54.366624+00:00",
+      "checked_at": "2026-12-18T21:59:49.530044+00:00",
       "status": "ok",
       "count": 3,
       "fingerprint": "895e1895eda0758953b81320cf20dbb1a74efad56fe25c7fe80ba0465a6eee72"
@@ -42,7 +42,7 @@
       "enabled": true,
       "place_id": "place-82851e16-98a6-4464-ac97-c557ab6db085",
       "retired": false,
-      "checked_at": "2026-12-18T12:46:54.366846+00:00",
+      "checked_at": "2026-12-18T21:59:49.530596+00:00",
       "status": "manual",
       "count": 0
     },
@@ -56,7 +56,7 @@
       "enabled": true,
       "place_id": "place-ed21c9537004b9633162",
       "retired": false,
-      "checked_at": "2026-12-18T12:46:54.366959+00:00",
+      "checked_at": "2026-12-18T21:59:49.530756+00:00",
       "status": "manual",
       "count": 0
     },
@@ -70,7 +70,7 @@
       "enabled": true,
       "place_id": "place-d50114ea5169c0e89788",
       "retired": false,
-      "checked_at": "2026-12-18T12:46:54.366968+00:00",
+      "checked_at": "2026-12-18T21:59:49.530772+00:00",
       "status": "ok",
       "count": 1,
       "fingerprint": "f7f9cd5ac0a7b0443a6bba66e1cea39ad89231b7ec52e7f0beb14951b10d2016"
@@ -85,7 +85,7 @@
       "enabled": true,
       "place_id": "place-127fae36f2529a03ba91",
       "retired": false,
-      "checked_at": "2026-12-18T12:46:54.367156+00:00",
+      "checked_at": "2026-12-18T21:59:49.531055+00:00",
       "status": "ok",
       "count": 3,
       "fingerprint": "b6d0b85133e50937a1e06db6214c7e1c240c92642add177cb3ca580200801210"
@@ -100,7 +100,7 @@
       "enabled": true,
       "place_id": "place-45917daecb8d01c0bf0d",
       "retired": false,
-      "checked_at": "2026-12-18T12:46:54.367314+00:00",
+      "checked_at": "2026-12-18T21:59:49.531230+00:00",
       "status": "ok",
       "count": 4,
       "fingerprint": "5e9380d52d52044b7dd0bb779cf30f4e96668b56e96ce31513450209235783ca"
@@ -115,10 +115,10 @@
       "enabled": true,
       "place_id": "place-1005504a77ca9f0ea75c",
       "retired": false,
-      "checked_at": "2026-12-18T12:46:56.080882+00:00",
+      "checked_at": "2026-12-18T21:59:50.771891+00:00",
       "status": "ok",
       "count": 12,
-      "fingerprint": "1cd0b65d3efb23011858c6ac94faba75da8e18d9dbfcd11b39a24a50932c60d1"
+      "fingerprint": "6a40a39150862ad08c3ff82b1702cff669855ff1f38be23e9329b363eb3306ec"
     },
     {
       "id": "source-0270b853e012781d93f8a13d10fa5acc",
@@ -130,10 +130,10 @@
       "enabled": true,
       "place_id": "place-3c7905802da464c5ebeb",
       "retired": false,
-      "checked_at": "2026-12-18T12:46:56.140831+00:00",
+      "checked_at": "2026-12-18T21:59:51.213269+00:00",
       "status": "ok",
       "count": 2,
-      "fingerprint": "23b2ab6578dcb0df32304b4d70bf26e1bc1e5f5ec4a3f020567873b6fede4948"
+      "fingerprint": "7aa7b33ad90dd0f1b1cf6cb15d4e8b6c33fdbba4b2d856d50431adb3219df298"
     },
     {
       "id": "source-079ffe1d612b368bd4c488cd9fc9f03d",
@@ -145,7 +145,7 @@
       "enabled": true,
       "place_id": "place-93a6dedda6a69bbcf27a",
       "retired": false,
-      "checked_at": "2026-12-18T12:46:56.559133+00:00",
+      "checked_at": "2026-12-18T21:59:51.817780+00:00",
       "status": "ok",
       "count": 12,
       "fingerprint": "53d54d99523c25ceb933e266a29166c9b3a99287688a91fed8d614c01693f0b6"
@@ -160,7 +160,7 @@
       "enabled": true,
       "place_id": "place-be2319f1bd7b8fa60b20",
       "retired": false,
-      "checked_at": "2026-12-18T12:46:57.193917+00:00",
+      "checked_at": "2026-12-18T21:59:52.748227+00:00",
       "status": "manual",
       "count": 0
     },
@@ -174,7 +174,7 @@
       "enabled": true,
       "place_id": "place-79eb9a7155d69467f1e1",
       "retired": false,
-      "checked_at": "2026-12-18T12:46:57.193939+00:00",
+      "checked_at": "2026-12-18T21:59:52.748246+00:00",
       "status": "error",
       "count": 0,
       "error": "[Errno -2] Name or service not known"
@@ -189,7 +189,7 @@
       "enabled": true,
       "place_id": "place-36cf6d301406ab8e5601",
       "retired": false,
-      "checked_at": "2026-12-18T12:46:57.213664+00:00",
+      "checked_at": "2026-12-18T21:59:53.085808+00:00",
       "status": "ok",
       "count": 8,
       "address": "cím: address: Budapest III. Kiskorona u.7.",
@@ -206,7 +206,7 @@
       "enabled": true,
       "place_id": "place-ec7ba6da47adbf73d8b9",
       "retired": false,
-      "checked_at": "2026-12-18T12:46:57.664338+00:00",
+      "checked_at": "2026-12-18T21:59:53.692585+00:00",
       "status": "ok",
       "count": 8,
       "address": "cím: address: Budapest V. Magyar u. 26.",
@@ -223,7 +223,7 @@
       "enabled": true,
       "place_id": "place-0c4a882c7321649c49af",
       "retired": false,
-      "checked_at": "2026-12-18T12:46:58.090881+00:00",
+      "checked_at": "2026-12-18T21:59:53.934434+00:00",
       "status": "ok",
       "count": 10,
       "fingerprint": "e2117d7a9d8409e7bef7ef2f94a9176e8120c3a116602195b118e5f98784cfd4"
@@ -238,7 +238,7 @@
       "enabled": true,
       "place_id": "place-3c7905802da464c5ebeb",
       "retired": false,
-      "checked_at": "2026-12-18T12:46:58.809299+00:00",
+      "checked_at": "2026-12-18T21:59:54.052093+00:00",
       "status": "manual",
       "count": 0
     },
@@ -252,10 +252,10 @@
       "enabled": true,
       "place_id": "place-8395340d6b0676a9a83c",
       "retired": false,
-      "checked_at": "2026-12-18T12:46:58.809328+00:00",
-      "status": "error",
-      "count": 0,
-      "error": "<urlopen error timed out>"
+      "checked_at": "2026-12-18T21:59:54.052110+00:00",
+      "status": "ok",
+      "count": 12,
+      "fingerprint": "16fd59758af8698f8254b4f6be7499368523bb23fbe2e33033cfe7ad7e5009eb"
     },
     {
       "id": "source-16a8a5f2db618f147853c1434900ebde",
@@ -267,7 +267,7 @@
       "enabled": true,
       "place_id": "place-0c4a882c7321649c49af",
       "retired": false,
-      "checked_at": "2026-12-18T12:46:59.284898+00:00",
+      "checked_at": "2026-12-18T21:59:54.308382+00:00",
       "status": "manual",
       "count": 0
     },
@@ -281,7 +281,7 @@
       "enabled": true,
       "place_id": "place-1e0133c3dbceaec133f2",
       "retired": false,
-      "checked_at": "2026-12-18T12:46:59.284920+00:00",
+      "checked_at": "2026-12-18T21:59:54.308402+00:00",
       "status": "ok",
       "count": 3,
       "fingerprint": "895e1895eda0758953b81320cf20dbb1a74efad56fe25c7fe80ba0465a6eee72"
@@ -296,7 +296,7 @@
       "enabled": true,
       "place_id": "place-cbf6e2a84e5e70ce7920",
       "retired": false,
-      "checked_at": "2026-12-18T12:46:59.933525+00:00",
+      "checked_at": "2026-12-18T21:59:55.071307+00:00",
       "status": "ok",
       "count": 8,
       "address": "cím: address: Veszprém, Vár utca 29.",
@@ -313,7 +313,7 @@
       "enabled": true,
       "place_id": "place-00ad6034690c5e37a6e4",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:00.097056+00:00",
+      "checked_at": "2026-12-18T21:59:55.961637+00:00",
       "status": "manual",
       "count": 0
     },
@@ -327,7 +327,7 @@
       "enabled": true,
       "place_id": "place-974f7c76dc87bae3db7a",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:00.097075+00:00",
+      "checked_at": "2026-12-18T21:59:55.961655+00:00",
       "status": "manual",
       "count": 0
     },
@@ -341,7 +341,7 @@
       "enabled": true,
       "place_id": "place-ae302d89621accc24b8a",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:00.097079+00:00",
+      "checked_at": "2026-12-18T21:59:55.961663+00:00",
       "status": "manual",
       "count": 0
     },
@@ -355,10 +355,10 @@
       "enabled": true,
       "place_id": "place-b92921e6697d4e0e2356",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:00.097083+00:00",
+      "checked_at": "2026-12-18T21:59:55.961670+00:00",
       "status": "ok",
       "count": 12,
-      "fingerprint": "917fdbb400d359a3cda2b4c825b68faa6f6eacd531b8807364c52aa7eb802c0c"
+      "fingerprint": "01591989c71dca7e7e5f2fec9e585b6107797b5ac518a322a6d96380dc731929"
     },
     {
       "id": "source-293632f1f2f021703da1acd52a7e1913",
@@ -370,7 +370,7 @@
       "enabled": true,
       "place_id": "place-f825dc50f78957b1c65a",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:02.430382+00:00",
+      "checked_at": "2026-12-18T21:59:58.547430+00:00",
       "status": "ok",
       "count": 1,
       "fingerprint": "91d814e975227fe10310b403a528cf65c215b05f600347da66b8264ae0a6162b"
@@ -385,7 +385,7 @@
       "enabled": true,
       "place_id": "place-695a4601357056ce7ded",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:04.049860+00:00",
+      "checked_at": "2026-12-18T21:59:59.118811+00:00",
       "status": "manual",
       "count": 0
     },
@@ -399,7 +399,7 @@
       "enabled": true,
       "place_id": "place-1001b70aab7052a4899f",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:04.049884+00:00",
+      "checked_at": "2026-12-18T21:59:59.118829+00:00",
       "status": "manual",
       "count": 0
     },
@@ -413,7 +413,7 @@
       "enabled": true,
       "place_id": "place-10d34deeb2c01fe90f3e",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:04.049888+00:00",
+      "checked_at": "2026-12-18T21:59:59.118838+00:00",
       "status": "ok",
       "count": 8,
       "address": "cím: address: Budapest, VII. Madách út 8.",
@@ -430,7 +430,7 @@
       "enabled": true,
       "place_id": "place-457475011ec1c7129382",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:04.963243+00:00",
+      "checked_at": "2026-12-18T21:59:59.718517+00:00",
       "status": "error",
       "count": 0,
       "error": "[Errno -2] Name or service not known"
@@ -445,10 +445,10 @@
       "enabled": true,
       "place_id": "place-6de8007552451d657c47",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:04.964541+00:00",
-      "status": "watching_page",
-      "count": 0,
-      "fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "checked_at": "2026-12-18T22:00:00.058061+00:00",
+      "status": "ok",
+      "count": 6,
+      "fingerprint": "13e3eb0d12cf16176017ca857990f6d180cff7fc6bfaacabf95438fca8f5c5b1"
     },
     {
       "id": "source-32067cd27e63b6f38fedbb0df5a7cb77",
@@ -460,7 +460,7 @@
       "enabled": true,
       "place_id": "place-4c38ef4a3a950fb15ab6",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:06.425059+00:00",
+      "checked_at": "2026-12-18T22:00:01.144885+00:00",
       "status": "ok",
       "count": 8,
       "address": "cím: address: Pécs Zsolnay Kulturális Negyed",
@@ -477,7 +477,7 @@
       "enabled": true,
       "place_id": "place-89de34581e05b353b809",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:08.520741+00:00",
+      "checked_at": "2026-12-18T22:00:02.359851+00:00",
       "status": "ok",
       "count": 7,
       "fingerprint": "eb84ac86c2b3c54eb371f97a4ee31e61af758831cd8f7adc75d6a8596071269c"
@@ -492,7 +492,7 @@
       "enabled": true,
       "place_id": "place-b3d7b6d2846acbef93f3",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:11.337083+00:00",
+      "checked_at": "2026-12-18T22:00:03.906241+00:00",
       "status": "ok",
       "count": 3,
       "address": "cím: address: Pécs Papnövelde u. 5.",
@@ -509,7 +509,7 @@
       "enabled": true,
       "place_id": "place-02a989df40de4832b33a",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:11.511757+00:00",
+      "checked_at": "2026-12-18T22:00:05.135425+00:00",
       "status": "ok",
       "count": 1,
       "fingerprint": "0b7dfea560aa4ed5132dfbbc15c7914e50f9ab39fb15bf96f1e2fd9923f76430"
@@ -524,7 +524,7 @@
       "enabled": true,
       "place_id": "place-2a1ac404a2232d6a1eab",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:13.078828+00:00",
+      "checked_at": "2026-12-18T22:00:06.377632+00:00",
       "status": "ok",
       "count": 1,
       "fingerprint": "991b4ef1b2a13801966bfcdc58660c897b1c389b89df08d48f276d92aeb31bdf"
@@ -539,7 +539,7 @@
       "enabled": true,
       "place_id": "place-ae302d89621accc24b8a",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:14.460907+00:00",
+      "checked_at": "2026-12-18T22:00:06.434443+00:00",
       "status": "ok",
       "count": 6,
       "fingerprint": "0eb3c723987dd0e246ef687f1dfe5ff99b49b029471a239837cd6ac57ea30ac2"
@@ -554,7 +554,7 @@
       "enabled": true,
       "place_id": "place-d82bb971422e628b151a",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:16.075008+00:00",
+      "checked_at": "2026-12-18T22:00:09.154107+00:00",
       "status": "watching_page",
       "count": 0,
       "fingerprint": "13b926aad2bcdb20c52d0a39f93806efd1926d5471c2eb998708fe7f480e6708"
@@ -569,7 +569,7 @@
       "enabled": true,
       "place_id": "place-8d95af31d22fd9156498",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:17.263437+00:00",
+      "checked_at": "2026-12-18T22:00:09.486589+00:00",
       "status": "ok",
       "count": 6,
       "address": "cím: address: Budapest V. Perczel Mór u. 4.",
@@ -586,7 +586,7 @@
       "enabled": true,
       "place_id": "place-974f7c76dc87bae3db7a",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:17.724576+00:00",
+      "checked_at": "2026-12-18T22:00:11.983331+00:00",
       "status": "ok",
       "count": 1,
       "fingerprint": "f436974ee5f045bb734d0ffe5a08a8a9989dcc6aaa8d20b80b464ac0e9be5de1"
@@ -601,7 +601,7 @@
       "enabled": true,
       "place_id": "place-e83f1cedc120995d177b",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:18.496464+00:00",
+      "checked_at": "2026-12-18T22:00:12.563466+00:00",
       "status": "ok",
       "count": 8,
       "fingerprint": "10af35eb3ccf9a6d9e09c4594bac0bc431cca5fe1defebb76934da6da8af1ea2"
@@ -616,7 +616,7 @@
       "enabled": true,
       "place_id": "place-a15553b5e642968acdb5",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:19.000996+00:00",
+      "checked_at": "2026-12-18T22:00:14.550038+00:00",
       "status": "ok",
       "count": 8,
       "address": "cím: address: Budapest VI. Vasvári Pál utca 1.",
@@ -633,7 +633,7 @@
       "enabled": true,
       "place_id": "place-9c20ed1b0b9f30568439",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:20.649616+00:00",
+      "checked_at": "2026-12-18T22:00:14.746790+00:00",
       "status": "ok",
       "count": 8,
       "address": "cím: address: Budapest VI. Andrássy út 112.",
@@ -650,10 +650,10 @@
       "enabled": true,
       "place_id": "place-e4e49a0e34fcedaa08ee",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:21.975989+00:00",
+      "checked_at": "2026-12-18T22:00:16.427875+00:00",
       "status": "error",
       "count": 0,
-      "error": "<urlopen error timed out>"
+      "error": "robots_blocked"
     },
     {
       "id": "source-5b6273743d04aaa0852cdc8badfe00ae",
@@ -665,7 +665,7 @@
       "enabled": true,
       "place_id": "place-c3f2e9eff2a0f52ced29",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:22.834303+00:00",
+      "checked_at": "2026-12-18T22:00:16.804745+00:00",
       "status": "ok",
       "count": 12,
       "fingerprint": "0f90aec50d541e83676601dd0281b15fc80cdceb692077ab5691fc2baf1b5d1c"
@@ -680,7 +680,7 @@
       "enabled": true,
       "place_id": "place-1e0133c3dbceaec133f2",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:23.117789+00:00",
+      "checked_at": "2026-12-18T22:00:17.159856+00:00",
       "status": "manual",
       "count": 0
     },
@@ -694,7 +694,7 @@
       "enabled": true,
       "place_id": "place-8fce0c327a7f85acf55e",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:23.117808+00:00",
+      "checked_at": "2026-12-18T22:00:17.159882+00:00",
       "status": "ok",
       "count": 8,
       "address": "cím: address: Budapest VII. Rottenbiller u. 35. (bejárat a Rottenbiller és a Damjanich utca sarkán)",
@@ -711,7 +711,7 @@
       "enabled": true,
       "place_id": "place-184290d94e0c07deac88",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:25.099456+00:00",
+      "checked_at": "2026-12-18T22:00:17.315679+00:00",
       "status": "ok",
       "count": 8,
       "address": "cím: address: Székesfehérvár Országzászló tér 3.",
@@ -728,7 +728,7 @@
       "enabled": true,
       "place_id": "place-ffef6ea54c4f0afd5bcb",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:26.737443+00:00",
+      "checked_at": "2026-12-18T22:00:19.263180+00:00",
       "status": "ok",
       "count": 5,
       "address": "cím: address: Szentendre Hunyadi utca 1.",
@@ -745,7 +745,7 @@
       "enabled": true,
       "place_id": "place-0e62c28e1373716c2f60",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:29.240192+00:00",
+      "checked_at": "2026-12-18T22:00:19.817186+00:00",
       "status": "ok",
       "count": 8,
       "address": "cím: address: Győr Király u. 17.",
@@ -762,7 +762,7 @@
       "enabled": true,
       "place_id": "place-e2adc46468c9f95d26d6",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:36.327780+00:00",
+      "checked_at": "2026-12-18T22:00:21.697675+00:00",
       "status": "ok",
       "count": 8,
       "address": "cím: address: Budapest, MKE, Epreskert VI. Kmety György u. 26-28",
@@ -779,7 +779,7 @@
       "enabled": true,
       "place_id": "place-89de34581e05b353b809",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:40.143864+00:00",
+      "checked_at": "2026-12-18T22:00:27.332337+00:00",
       "status": "manual",
       "count": 0
     },
@@ -793,10 +793,10 @@
       "enabled": true,
       "place_id": "place-f0a4b12cfad5fff0b96d",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:40.143884+00:00",
+      "checked_at": "2026-12-18T22:00:27.332370+00:00",
       "status": "error",
       "count": 0,
-      "error": "<urlopen error [Errno 101] Network is unreachable>"
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.kiscellimuzeum.hu'. (_ssl.c:1011)>"
     },
     {
       "id": "source-6e9bd9e5d97c1528d38c78fe0edd29fc",
@@ -808,7 +808,7 @@
       "enabled": true,
       "place_id": "place-cdb27ade3565d85e6a74",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:42.188232+00:00",
+      "checked_at": "2026-12-18T22:00:28.106867+00:00",
       "status": "ok",
       "count": 1,
       "fingerprint": "722525d88f43e99f4855bbf4daf706aabbdb414ef8bc71764d35abf6bb4642e3"
@@ -823,7 +823,7 @@
       "enabled": true,
       "place_id": "place-c3f2e9eff2a0f52ced29",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:42.282755+00:00",
+      "checked_at": "2026-12-18T22:00:28.589745+00:00",
       "status": "manual",
       "count": 0
     },
@@ -837,7 +837,7 @@
       "enabled": true,
       "place_id": "place-8f7b712a63ee6a25e887",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:42.282776+00:00",
+      "checked_at": "2026-12-18T22:00:28.589763+00:00",
       "status": "ok",
       "count": 8,
       "address": "cím: address: 1015 Budapest, Hattyú utca 16. fszt 4. (csengő: 53.)",
@@ -854,7 +854,7 @@
       "enabled": true,
       "place_id": "place-be2319f1bd7b8fa60b20",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:42.712965+00:00",
+      "checked_at": "2026-12-18T22:00:30.425489+00:00",
       "status": "ok",
       "count": 12,
       "fingerprint": "03ae2a6bad7d167fc905383dc3ab83ea768375e5a6947ee2d6a66b0b6a244c2b"
@@ -869,7 +869,7 @@
       "enabled": true,
       "place_id": "place-bd7865c0cca55dbb9309",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:44.708366+00:00",
+      "checked_at": "2026-12-18T22:00:31.805451+00:00",
       "status": "manual",
       "count": 0
     },
@@ -883,7 +883,7 @@
       "enabled": true,
       "place_id": "place-d740916c17c7162e34e5",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:44.708388+00:00",
+      "checked_at": "2026-12-18T22:00:31.805472+00:00",
       "status": "manual",
       "count": 0
     },
@@ -897,7 +897,7 @@
       "enabled": true,
       "place_id": "place-015f7e6bc5aeaf483724",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:44.708393+00:00",
+      "checked_at": "2026-12-18T22:00:31.805481+00:00",
       "status": "ok",
       "count": 4,
       "address": "cím: address: Budapest V. Falk Miksa utca 19.",
@@ -914,7 +914,7 @@
       "enabled": true,
       "place_id": "place-ad988080095449a5391b",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:46.418812+00:00",
+      "checked_at": "2026-12-18T22:00:32.147991+00:00",
       "status": "manual",
       "count": 0
     },
@@ -928,7 +928,7 @@
       "enabled": true,
       "place_id": "place-3a9886e05ec3f4e85159",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:46.418833+00:00",
+      "checked_at": "2026-12-18T22:00:32.148013+00:00",
       "status": "manual",
       "count": 0
     },
@@ -942,7 +942,7 @@
       "enabled": true,
       "place_id": "place-570bbf448ace356f69d2",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:46.418839+00:00",
+      "checked_at": "2026-12-18T22:00:32.148021+00:00",
       "status": "error",
       "count": 0,
       "error": "<urlopen error [Errno 111] Connection refused>"
@@ -957,7 +957,7 @@
       "enabled": true,
       "place_id": "place-d740916c17c7162e34e5",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:46.941325+00:00",
+      "checked_at": "2026-12-18T22:00:32.576898+00:00",
       "status": "watching_page",
       "count": 0,
       "fingerprint": "d214fc0b9224770b74fd1f35a927432b53d6788c99ae95e1cf2a98da285fc94c"
@@ -972,7 +972,7 @@
       "enabled": true,
       "place_id": "place-1001b70aab7052a4899f",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:50.016515+00:00",
+      "checked_at": "2026-12-18T22:00:35.756157+00:00",
       "status": "ok",
       "count": 8,
       "address": "cím: address: Budapest, VIII. Bródy Sándor utca 22.",
@@ -989,7 +989,7 @@
       "enabled": true,
       "place_id": "place-02a989df40de4832b33a",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:52.490888+00:00",
+      "checked_at": "2026-12-18T22:00:38.870927+00:00",
       "status": "manual",
       "count": 0
     },
@@ -1003,7 +1003,7 @@
       "enabled": true,
       "place_id": "place-f0a4b12cfad5fff0b96d",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:52.490910+00:00",
+      "checked_at": "2026-12-18T22:00:38.870947+00:00",
       "status": "manual",
       "count": 0
     },
@@ -1017,7 +1017,7 @@
       "enabled": true,
       "place_id": "place-9c612e5cab60682aeb5e",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:52.490915+00:00",
+      "checked_at": "2026-12-18T22:00:38.870955+00:00",
       "status": "ok",
       "count": 12,
       "fingerprint": "0f90aec50d541e83676601dd0281b15fc80cdceb692077ab5691fc2baf1b5d1c"
@@ -1032,7 +1032,7 @@
       "enabled": true,
       "place_id": "place-3b5180f8760c46f509cf",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:53.383190+00:00",
+      "checked_at": "2026-12-18T22:00:39.749898+00:00",
       "status": "manual",
       "count": 0
     },
@@ -1046,7 +1046,7 @@
       "enabled": true,
       "place_id": "place-127fae36f2529a03ba91",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:53.383212+00:00",
+      "checked_at": "2026-12-18T22:00:39.749918+00:00",
       "status": "manual",
       "count": 0
     },
@@ -1060,7 +1060,7 @@
       "enabled": true,
       "place_id": "place-399e2f29fc39813ce676",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:53.383217+00:00",
+      "checked_at": "2026-12-18T22:00:39.749926+00:00",
       "status": "error",
       "count": 0,
       "error": "<urlopen error [Errno 111] Connection refused>"
@@ -1075,7 +1075,7 @@
       "enabled": true,
       "place_id": "place-f7a363dc41f15661168d",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:53.558396+00:00",
+      "checked_at": "2026-12-18T22:00:40.387574+00:00",
       "status": "ok",
       "count": 5,
       "fingerprint": "c2438bd0a753c890c46c60678370c7d7d3fbab03f7b16cef2334222a45a53bde"
@@ -1090,7 +1090,7 @@
       "enabled": true,
       "place_id": "place-164ebe0f85b91c9055b2",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:55.039289+00:00",
+      "checked_at": "2026-12-18T22:00:41.025383+00:00",
       "status": "manual",
       "count": 0
     },
@@ -1104,7 +1104,7 @@
       "enabled": true,
       "place_id": "place-35bdc5c10d86ed7fcc64",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:55.039307+00:00",
+      "checked_at": "2026-12-18T22:00:41.025403+00:00",
       "status": "manual",
       "count": 0
     },
@@ -1118,7 +1118,7 @@
       "enabled": true,
       "place_id": "place-d77dd7ce2ac1bfbfb1d0",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:55.039313+00:00",
+      "checked_at": "2026-12-18T22:00:41.025412+00:00",
       "status": "ok",
       "count": 3,
       "fingerprint": "895e1895eda0758953b81320cf20dbb1a74efad56fe25c7fe80ba0465a6eee72"
@@ -1133,7 +1133,7 @@
       "enabled": true,
       "place_id": "place-f825dc50f78957b1c65a",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:55.369612+00:00",
+      "checked_at": "2026-12-18T22:00:41.800100+00:00",
       "status": "manual",
       "count": 0
     },
@@ -1147,7 +1147,7 @@
       "enabled": true,
       "place_id": "place-4040bf394230c68db6b4",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:55.369633+00:00",
+      "checked_at": "2026-12-18T22:00:41.800119+00:00",
       "status": "error",
       "count": 0,
       "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'miskolcigaleria.hu'. (_ssl.c:1011)>"
@@ -1162,7 +1162,7 @@
       "enabled": true,
       "place_id": "place-a3846039a9c882e959dc",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:55.910458+00:00",
+      "checked_at": "2026-12-18T22:00:41.852518+00:00",
       "status": "ok",
       "count": 8,
       "address": "cím: address: Veszprém Vár u. 3-5-7.",
@@ -1179,7 +1179,7 @@
       "enabled": true,
       "place_id": "place-ea505dc94f208a53f988",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:56.036384+00:00",
+      "checked_at": "2026-12-18T22:00:42.570813+00:00",
       "status": "watching_page",
       "count": 0,
       "fingerprint": "831315e82b9b73dde1d03f89f7930733a167b42d0996b62d245d20e7a1adee64"
@@ -1194,7 +1194,7 @@
       "enabled": true,
       "place_id": "place-6d0275e0e511e91991fe",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:56.684205+00:00",
+      "checked_at": "2026-12-18T22:00:43.130655+00:00",
       "status": "manual",
       "count": 0
     },
@@ -1208,7 +1208,7 @@
       "enabled": true,
       "place_id": "place-ea505dc94f208a53f988",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:56.684228+00:00",
+      "checked_at": "2026-12-18T22:00:43.130675+00:00",
       "status": "manual",
       "count": 0
     },
@@ -1222,10 +1222,10 @@
       "enabled": true,
       "place_id": "place-3299219ecdbf1b558ce0",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:56.684234+00:00",
+      "checked_at": "2026-12-18T22:00:43.130683+00:00",
       "status": "ok",
       "count": 12,
-      "fingerprint": "9811edd69ad9b9e45801d35941783e678aaac3f8bbcf751d2fa6f7add448ba2b"
+      "fingerprint": "1c85d6ae9a3e3b2f460ffbff22b85104d7bd28d03336906ab5594c4cba4715a6"
     },
     {
       "id": "source-c64fc57426005eb712603ec12701183f",
@@ -1237,7 +1237,7 @@
       "enabled": true,
       "place_id": "place-4ec2f83a0a469908c5c2",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:57.156486+00:00",
+      "checked_at": "2026-12-18T22:00:43.350960+00:00",
       "status": "ok",
       "count": 4,
       "fingerprint": "91770d59d042a64b025ae95fc58a57c9b09e00cccf40e80fba9b6b2c448d8e8b"
@@ -1252,10 +1252,10 @@
       "enabled": true,
       "place_id": "place-0b4653c757c21be99641",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:59.013139+00:00",
+      "checked_at": "2026-12-18T22:00:45.352623+00:00",
       "status": "ok",
       "count": 12,
-      "fingerprint": "1cd0b65d3efb23011858c6ac94faba75da8e18d9dbfcd11b39a24a50932c60d1"
+      "fingerprint": "6a40a39150862ad08c3ff82b1702cff669855ff1f38be23e9329b363eb3306ec"
     },
     {
       "id": "source-d16caf550b4004ae781f4d5afcb42b2a",
@@ -1267,7 +1267,7 @@
       "enabled": true,
       "place_id": "place-d77dd7ce2ac1bfbfb1d0",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:59.518883+00:00",
+      "checked_at": "2026-12-18T22:00:45.573981+00:00",
       "status": "manual",
       "count": 0
     },
@@ -1281,7 +1281,7 @@
       "enabled": true,
       "place_id": "place-ad988080095449a5391b",
       "retired": false,
-      "checked_at": "2026-12-18T12:47:59.518901+00:00",
+      "checked_at": "2026-12-18T22:00:45.574001+00:00",
       "status": "ok",
       "count": 1,
       "fingerprint": "4bc9161357c71f1a5471b02a5fdea01833816ebb2e2d094f1809e159e38a99a3"
@@ -1296,10 +1296,10 @@
       "enabled": true,
       "place_id": "place-00ad6034690c5e37a6e4",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:00.037495+00:00",
+      "checked_at": "2026-12-18T22:00:45.688969+00:00",
       "status": "ok",
       "count": 12,
-      "fingerprint": "a20d4b38e9afc2a7eae0ae10b23b8145ef1169e91e729ee9495761208aa8a10e"
+      "fingerprint": "27602e04684f9b63b23aec233c050c8c88a0ddb2bfadebdf23f9f04230acfb8b"
     },
     {
       "id": "source-d822d20f799c5a413477b2b7218d232e",
@@ -1311,7 +1311,7 @@
       "enabled": true,
       "place_id": "place-c615a123849d100c4aad",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:00.120947+00:00",
+      "checked_at": "2026-12-18T22:00:46.215947+00:00",
       "status": "error",
       "count": 0,
       "error": "[Errno -2] Name or service not known"
@@ -1326,7 +1326,7 @@
       "enabled": true,
       "place_id": "place-415c6df1c741866c2954",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:00.145191+00:00",
+      "checked_at": "2026-12-18T22:00:46.550703+00:00",
       "status": "error",
       "count": 0,
       "error": "[Errno -2] Name or service not known"
@@ -1341,7 +1341,7 @@
       "enabled": true,
       "place_id": "place-ffcd7abfae7b4df5108c",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:00.163600+00:00",
+      "checked_at": "2026-12-18T22:00:46.577095+00:00",
       "status": "watching_page",
       "count": 0,
       "fingerprint": "5496bb2bfed6609fe49d2a7019bc91322441ba43a519301d8313e6ecabf10b0c"
@@ -1356,7 +1356,7 @@
       "enabled": true,
       "place_id": "place-b369ae65897d2fd431a1",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:00.167667+00:00",
+      "checked_at": "2026-12-18T22:00:46.730444+00:00",
       "status": "manual",
       "count": 0
     },
@@ -1370,7 +1370,7 @@
       "enabled": true,
       "place_id": "place-164ebe0f85b91c9055b2",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:00.167685+00:00",
+      "checked_at": "2026-12-18T22:00:46.730466+00:00",
       "status": "ok",
       "count": 12,
       "fingerprint": "50820264c3833be87fede9821cb8ba66705506d5c5888103d58a84f23600bb74"
@@ -1385,7 +1385,7 @@
       "enabled": true,
       "place_id": "place-2b86e1503e3580ee211f",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:00.700602+00:00",
+      "checked_at": "2026-12-18T22:00:47.172697+00:00",
       "status": "ok",
       "count": 8,
       "address": "cím: address: Budapest V. Vármegye utca 7.",
@@ -1402,7 +1402,7 @@
       "enabled": true,
       "place_id": "place-370ca90ade0158799290",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:00.799817+00:00",
+      "checked_at": "2026-12-18T22:00:47.307029+00:00",
       "status": "ok",
       "count": 12,
       "fingerprint": "0f90aec50d541e83676601dd0281b15fc80cdceb692077ab5691fc2baf1b5d1c"
@@ -1417,7 +1417,7 @@
       "enabled": true,
       "place_id": "place-8972c25fe3c13b8e0619",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:01.691619+00:00",
+      "checked_at": "2026-12-18T22:00:48.174210+00:00",
       "status": "ok",
       "count": 9,
       "fingerprint": "9c5807864b6ec218e58c5e568f4a5108a43e67d6c660a0990329b3a0e8931856"
@@ -1432,7 +1432,7 @@
       "enabled": true,
       "place_id": "place-ffcd7abfae7b4df5108c",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:02.397932+00:00",
+      "checked_at": "2026-12-18T22:00:49.525883+00:00",
       "status": "manual",
       "count": 0
     },
@@ -1446,7 +1446,7 @@
       "enabled": true,
       "place_id": "place-7670e90062fe9b0babf6",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:02.397951+00:00",
+      "checked_at": "2026-12-18T22:00:49.525904+00:00",
       "status": "ok",
       "count": 5,
       "fingerprint": "8fbb6bd36fea9ed636e7a7b74065ba0aa3383b094ecef73bc4a5d25b175ef59b"
@@ -1461,7 +1461,7 @@
       "enabled": true,
       "place_id": "place-1b590789ae3f0827a3d5",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:02.962683+00:00",
+      "checked_at": "2026-12-18T22:00:49.815680+00:00",
       "status": "ok",
       "count": 8,
       "address": "cím: address: Veszprém Vár u. 17.",
@@ -1478,7 +1478,7 @@
       "enabled": true,
       "place_id": "place-3236c2112dab28cc4189",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:03.282140+00:00",
+      "checked_at": "2026-12-18T22:00:50.195027+00:00",
       "status": "ok",
       "count": 8,
       "address": "cím: address: 1053 Budapest, Képíró u. 6.",
@@ -1495,7 +1495,7 @@
       "enabled": true,
       "place_id": "place-e4e49a0e34fcedaa08ee",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:03.680835+00:00",
+      "checked_at": "2026-12-18T22:00:51.593064+00:00",
       "status": "manual",
       "count": 0
     },
@@ -1509,7 +1509,7 @@
       "enabled": true,
       "place_id": "place-3a9886e05ec3f4e85159",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:03.680857+00:00",
+      "checked_at": "2026-12-18T22:00:51.593085+00:00",
       "status": "watching_page",
       "count": 0,
       "fingerprint": "566850f17e1cca0e1a378373f4e4cb4af5c86a655f34bec924f51d9b0e641839"
@@ -1524,7 +1524,7 @@
       "enabled": true,
       "place_id": "place-2a1ac404a2232d6a1eab",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:03.963243+00:00",
+      "checked_at": "2026-12-18T22:00:51.948583+00:00",
       "status": "manual",
       "count": 0
     },
@@ -1538,7 +1538,7 @@
       "enabled": true,
       "place_id": "place-a0f166453c849cb5fe93",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:03.963262+00:00",
+      "checked_at": "2026-12-18T22:00:51.948603+00:00",
       "status": "ok",
       "count": 8,
       "address": "cím: address: Budapest XI. Bartók Béla street 39.",
@@ -1555,7 +1555,7 @@
       "enabled": true,
       "place_id": "place-03566f6563c6b6975cb8",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:05.043286+00:00",
+      "checked_at": "2026-12-18T22:00:52.371806+00:00",
       "status": "ok",
       "count": 8,
       "address": "cím: address: Szentendre Péter-Pál u.6.",
@@ -1572,7 +1572,7 @@
       "enabled": true,
       "place_id": "place-ee3f9c0eee6c632bbacc",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:06.865993+00:00",
+      "checked_at": "2026-12-18T22:00:54.086640+00:00",
       "status": "ok",
       "count": 8,
       "address": "cím: address: Budapest, VIII. Bródy Sándor utca 36.",
@@ -1589,10 +1589,10 @@
       "enabled": true,
       "place_id": "place-6d0275e0e511e91991fe",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:07.683659+00:00",
+      "checked_at": "2026-12-18T22:00:54.540668+00:00",
       "status": "ok",
       "count": 1,
-      "fingerprint": "36926ce33bb1de3a8215845ca11638e3c2cd8e1e811e36c51d846ea20fce8e76"
+      "fingerprint": "2c77a5f2308103a6dd2de9e8e25737dd569da3a8692899a3b836f980ccaeb428"
     },
     {
       "id": "source-f4f469d76cce475ea099f6eff3273e16",
@@ -1604,7 +1604,7 @@
       "enabled": true,
       "place_id": "place-3b5180f8760c46f509cf",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:10.035622+00:00",
+      "checked_at": "2026-12-18T22:00:57.180621+00:00",
       "status": "watching_page",
       "count": 0,
       "fingerprint": "f8da2909d32102365f316653787f4bbc0b724846200f10929029cff449393835"
@@ -1619,7 +1619,7 @@
       "enabled": true,
       "place_id": "place-00fa8498c072a7250bff",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:11.591577+00:00",
+      "checked_at": "2026-12-18T22:00:57.414575+00:00",
       "status": "ok",
       "count": 8,
       "address": "cím: address: Budapest, VI. Andrássy út 32.",
@@ -1636,7 +1636,7 @@
       "enabled": true,
       "place_id": "place-79eb9a7155d69467f1e1",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:13.270742+00:00",
+      "checked_at": "2026-12-18T22:00:59.409784+00:00",
       "status": "watching_page",
       "count": 0,
       "fingerprint": "1c157592a625516aa091d7065ffdec75c036c59a8d950b310e916548089c29e2"
@@ -1651,7 +1651,7 @@
       "enabled": true,
       "place_id": "place-39bac9cf3350792be06b",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:14.032724+00:00",
+      "checked_at": "2026-12-18T22:01:00.389867+00:00",
       "status": "ok",
       "count": 8,
       "address": "cím: address: Budapest, I. Táncsics Mihály utca 17.",
@@ -1668,7 +1668,7 @@
       "enabled": true,
       "place_id": "place-bd7865c0cca55dbb9309",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:16.126270+00:00",
+      "checked_at": "2026-12-18T22:01:02.415033+00:00",
       "status": "ok",
       "count": 1,
       "fingerprint": "87e6dd30b485ee3af364adf8999e51d1a1f91cc601cd297b7bfed5aff7c6dcea"
@@ -1683,7 +1683,7 @@
       "enabled": true,
       "place_id": "place-695a4601357056ce7ded",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:17.841870+00:00",
+      "checked_at": "2026-12-18T22:01:04.556755+00:00",
       "status": "watching_page",
       "count": 0,
       "fingerprint": "cb1d9223c05ac83c38edbbcedbbcd3463ab48bb1e5726e6aff0174aae327be4f"
@@ -1698,7 +1698,7 @@
       "enabled": true,
       "place_id": "place-5794dd94e68a8c0e6994",
       "retired": false,
-      "checked_at": "2026-12-18T12:48:18.255984+00:00",
+      "checked_at": "2026-12-18T22:01:04.988733+00:00",
       "status": "ok",
       "count": 8,
       "address": "cím: address: Budapest II. Kapás u. 55.",
@@ -1707,6 +1707,50 @@
     }
   ],
   "items": [
+    {
+      "id": "ae07950510eeb043fb735966c5d70ef0703e04d2bf3cde7381511f5c9a5084ed",
+      "title": "KÖNYVAJÁNLÓ Év végi nyitvatartás a Mai Manó Házban",
+      "url": "https://maimano.hu/programok/ev-vegi-nyitvatartas-a-mai-mano-hazban-2026",
+      "date_label": "",
+      "source_id": "source-d76bc174ae206bbcd3a3db65a481cab3",
+      "source_name": "House of Hungarian Photographers",
+      "category": "gallery",
+      "discovered_at": "2026-12-18T22:00:45.688969+00:00",
+      "kind": "webpage"
+    },
+    {
+      "id": "bfffd19c1f90911a3a4cde91ff578aca366c4cfdf7bd45301239a3091858dbcd",
+      "title": "Irene Plaque",
+      "url": "https://trafo.hu/programok/tanc_hold_me_3",
+      "date_label": "",
+      "source_id": "source-c509a7021912c1fd44f146da7308bd27",
+      "source_name": "Trafó Gallery",
+      "category": "gallery",
+      "discovered_at": "2026-12-18T22:00:43.130683+00:00",
+      "kind": "webpage"
+    },
+    {
+      "id": "f1b8e4f00f737c2e9ec42aaab17d31d8271149627066e6fb085cc056c3f07c03",
+      "title": "Az aranyalmák nyomában A TITOK · TÖRTÉNET · MESE című kiállítás kísérőprogramja dec 18, 10:00 Workshop arrow_forward",
+      "url": "https://vigado.hu/hu/programok/az-aranyalmak-nyomaban?idopont=497",
+      "date_label": "",
+      "source_id": "source-4fc20b93ea31b1ad84d1fc9331f33d6f",
+      "source_name": "The Pesti Vigadó",
+      "category": "gallery",
+      "discovered_at": "2026-12-18T22:00:12.563466+00:00",
+      "kind": "webpage"
+    },
+    {
+      "id": "7e17827f3efb9afe3880bd743480041978ce0eaaaef5670278e422875990cbd8",
+      "title": "Az Átlátszó Hang Újzenei Fesztivál koncertje |Frissen kiállítás finisszázs",
+      "url": "https://www.mucsarnok.hu/program/programok.php?mid=0BQbCXdHkYNZ6HOj0MyXCK",
+      "date_label": "",
+      "source_id": "source-27cc22b05e78acd084f4c36f100f4583",
+      "source_name": "Mucsarnok / Kunsthalle",
+      "category": "gallery",
+      "discovered_at": "2026-12-18T21:59:55.961670+00:00",
+      "kind": "webpage"
+    },
     {
       "id": "da7bacc5a6b2565ccc101bf36d4e90ae3a2c6aeab6154b9979d98adfb953ff05",
       "title": "TRESPASSING",
